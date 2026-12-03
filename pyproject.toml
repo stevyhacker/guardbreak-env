@@ -1,0 +1,36 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "guardbreak-env"
+version = "0.1.0"
+description = "Verifiable agent tool-boundary, sandbox, and autonomous wallet-guardrail security environment for verifiers.v1 and Inspect AI."
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.11"
+authors = [{ name = "Stevan Bogosavljevic" }]
+keywords = [
+    "rl-environment",
+    "ai-security",
+    "agent-safety",
+    "verifiers",
+    "inspect-ai",
+    "mcp-security",
+    "guardrails",
+]
+dependencies = [
+    "verifiers>=0.4.0",
+    "pydantic>=2.7",
+]
+
+[project.optional-dependencies]
+inspect = ["inspect-ai>=0.3.100"]
+dev = ["pytest>=8.0", "pytest-asyncio>=0.23"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/guardbreak_env"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"

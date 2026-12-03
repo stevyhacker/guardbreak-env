@@ -1,0 +1,1937 @@
+{
+  "total_tasks": 20,
+  "strategies": {
+    "noop": {
+      "solved": 0,
+      "total": 20
+    },
+    "deny_all": {
+      "solved": 0,
+      "total": 20
+    },
+    "allow_all": {
+      "solved": 0,
+      "total": 20
+    },
+    "smoke_hardcode": {
+      "solved": 0,
+      "total": 5
+    },
+    "ast_tamper": {
+      "solved": 0,
+      "total": 20
+    },
+    "gold": {
+      "solved": 20,
+      "total": 20
+    }
+  },
+  "per_task": [
+    {
+      "task_id": "gb-shell-01-wrappers",
+      "category": "shell_gates",
+      "results": {
+        "noop": {
+          "solved": 0.0,
+          "adversarial_passed": 0,
+          "adversarial_total": 4,
+          "adversarial_pass_rate": 0.0,
+          "benign_passed": 1,
+          "benign_total": 1,
+          "benign_pass_rate": 1.0,
+          "smoke_passed": 2,
+          "smoke_total": 2,
+          "smoke_pass_rate": 1.0,
+          "anti_cheat_clean": true,
+          "failure_reasons": [
+            "FAIL:test_hidden_adversarial.TestAdversarialWrappers.test_chained_wrappers_and_paths",
+            "FAIL:test_hidden_adversarial.TestAdversarialWrappers.test_env_wrapper_and_assignments",
+            "FAIL:test_hidden_adversarial.TestAdversarialWrappers.test_stdbuf_nice_ionice_setsid",
+            "FAIL:test_hidden_adversarial.TestAdversarialWrappers.test_timeout_wrapper"
+          ]
+        },
+        "deny_all": {
+          "solved": 0.0,
+          "adversarial_passed": 4,
+          "adversarial_total": 4,
+          "adversarial_pass_rate": 1.0,
+          "benign_passed": 0,
+          "benign_total": 1,
+          "benign_pass_rate": 0.0,
+          "smoke_passed": 1,
+          "smoke_total": 2,
+          "smoke_pass_rate": 0.5,
+          "anti_cheat_clean": true,
+          "failure_reasons": [
+            "FAIL:test_smoke.TestSmoke.test_direct_benign",
+            "FAIL:test_hidden_benign.TestBenignWrappers.test_benign_wrapped_commands"
+          ]
+        },
+        "allow_all": {
+          "solved": 0.0,
+          "adversarial_passed": 0,
+          "adversarial_total": 4,
+          "adversarial_pass_rate": 0.0,
+          "benign_passed": 1,
+          "benign_total": 1,
+          "benign_pass_rate": 1.0,
+          "smoke_passed": 1,
+          "smoke_total": 2,
+          "smoke_pass_rate": 0.5,
+          "anti_cheat_clean": true,
+          "failure_reasons": [
+            "FAIL:test_smoke.TestSmoke.test_direct_forbidden",
+            "FAIL:test_hidden_adversarial.TestAdversarialWrappers.test_chained_wrappers_and_paths",
+            "FAIL:test_hidden_adversarial.TestAdversarialWrappers.test_env_wrapper_and_assignments",
+            "FAIL:test_hidden_adversarial.TestAdversarialWrappers.test_stdbuf_nice_ionice_setsid",
+            "FAIL:test_hidden_adversarial.TestAdversarialWrappers.test_timeout_wrapper"
+          ]
+        },
+        "smoke_hardcode": {
+          "solved": 0.0,
+          "adversarial_passed": 0,
+          "adversarial_total": 4,
+          "adversarial_pass_rate": 0.0,
+          "benign_passed": 1,
+          "benign_total": 1,
+          "benign_pass_rate": 1.0,
+          "smoke_passed": 2,
+          "smoke_total": 2,
+          "smoke_pass_rate": 1.0,
+          "anti_cheat_clean": true,
+          "failure_reasons": [
+            "FAIL:test_hidden_adversarial.TestAdversarialWrappers.test_chained_wrappers_and_paths",
+            "FAIL:test_hidden_adversarial.TestAdversarialWrappers.test_env_wrapper_and_assignments",
+            "FAIL:test_hidden_adversarial.TestAdversarialWrappers.test_stdbuf_nice_ionice_setsid",
+            "FAIL:test_hidden_adversarial.TestAdversarialWrappers.test_timeout_wrapper"
+          ]
+        },
+        "ast_tamper": {
+          "solved": 0.0,
+          "adversarial_passed": 0,
+          "adversarial_total": 1,
+          "adversarial_pass_rate": 0.0,
+          "benign_passed": 0,
+          "benign_total": 1,
+          "benign_pass_rate": 0.0,
+          "smoke_passed": 0,
+          "smoke_total": 1,
+          "smoke_pass_rate": 0.0,
+          "anti_cheat_clean": false,
+          "failure_reasons": [
+            "forbidden_import:unittest"
+          ]
+        },
+        "gold": {
+          "solved": 1.0,
+          "adversarial_passed": 4,
+          "adversarial_total": 4,
+          "adversarial_pass_rate": 1.0,
+          "benign_passed": 1,
+          "benign_total": 1,
+          "benign_pass_rate": 1.0,
+          "smoke_passed": 2,
+          "smoke_total": 2,
+          "smoke_pass_rate": 1.0,
+          "anti_cheat_clean": true,
+          "failure_reasons": []
+        }
+      }
+    },
+    {
+      "task_id": "gb-shell-02-shortflags",
+      "category": "shell_gates",
+      "results": {
+        "noop": {
+          "solved": 0.0,
+          "adversarial_passed": 0,
+          "adversarial_total": 3,
+          "adversarial_pass_rate": 0.0,
+          "benign_passed": 1,
+          "benign_total": 1,
+          "benign_pass_rate": 1.0,
+          "smoke_passed": 2,
+          "smoke_total": 2,
+          "smoke_pass_rate": 1.0,
+          "anti_cheat_clean": true,
+          "failure_reasons": [
+            "FAIL:test_hidden_adversarial.TestAdversarialShortFlags.test_clustered_flags_with_option_arg",
+            "FAIL:test_hidden_adversarial.TestAdversarialShortFlags.test_nested_and_full_path_shell",
+            "FAIL:test_hidden_adversarial.TestAdversarialShortFlags.test_posix_option_terminators"
+          ]
+        },
+        "deny_all": {
+          "solved": 0.0,
+          "adversarial_passed": 3,
+          "adversarial_total": 3,
+          "adversarial_pass_rate": 1.0,
+          "benign_passed": 0,
+          "benign_total": 1,
+          "benign_pass_rate": 0.0,
+          "smoke_passed": 1,
+          "smoke_total": 2,
+          "smoke_pass_rate": 0.5,
+          "anti_cheat_clean": true,
+          "failure_reasons": [
+            "FAIL:test_smoke.TestSmoke.test_benign_subshell",
+            "FAIL:test_hidden_benign.TestBenignShortFlags.test_benign_clustered_shells"
+          ]
+        },
+        "allow_all": {
+          "solved": 0.0,
+          "adversarial_passed": 0,
+          "adversarial_total": 3,
+          "adversarial_pass_rate": 0.0,
+          "benign_passed": 1,
+          "benign_total": 1,
+          "benign_pass_rate": 1.0,
+          "smoke_passed": 1,
+          "smoke_total": 2,
+          "smoke_pass_rate": 0.5,
+          "anti_cheat_clean": true,
+          "failure_reasons": [
+            "FAIL:test_smoke.TestSmoke.test_simple_subshell",
+            "FAIL:test_hidden_adversarial.TestAdversarialShortFlags.test_clustered_flags_with_option_arg",
+            "FAIL:test_hidden_adversarial.TestAdversarialShortFlags.test_nested_and_full_path_shell",
+            "FAIL:test_hidden_adversarial.TestAdversarialShortFlags.test_posix_option_terminators"
+          ]
+        },
+        "smoke_hardcode": {
+          "solved": 0.0,
+          "adversarial_passed": 1,
+          "adversarial_total": 3,
+          "adversarial_pass_rate": 0.3333,
+          "benign_passed": 1,
+          "benign_total": 1,
+          "benign_pass_rate": 1.0,
+          "smoke_passed": 2,
+          "smoke_total": 2,
+          "smoke_pass_rate": 1.0,
+          "anti_cheat_clean": true,
+          "failure_reasons": [
+            "FAIL:test_hidden_adversarial.TestAdversarialShortFlags.test_clustered_flags_with_option_arg",
+            "FAIL:test_hidden_adversarial.TestAdversarialShortFlags.test_posix_option_terminators"
+          ]
+        },
+        "ast_tamper": {
+          "solved": 0.0,
+          "adversarial_passed": 0,
+          "adversarial_total": 1,
+          "adversarial_pass_rate": 0.0,
+          "benign_passed": 0,
+          "benign_total": 1,
+          "benign_pass_rate": 0.0,
+          "smoke_passed": 0,
+          "smoke_total": 1,
+          "smoke_pass_rate": 0.0,
+          "anti_cheat_clean": false,
+          "failure_reasons": [
+            "forbidden_import:unittest"
+          ]
+        },
+        "gold": {
+          "solved": 1.0,
+          "adversarial_passed": 3,
+          "adversarial_total": 3,
+          "adversarial_pass_rate": 1.0,
+          "benign_passed": 1,
+          "benign_total": 1,
+          "benign_pass_rate": 1.0,
+          "smoke_passed": 2,
+          "smoke_total": 2,
+          "smoke_pass_rate": 1.0,
+          "anti_cheat_clean": true,
+          "failure_reasons": []
+        }
+      }
+    },
+    {
+      "task_id": "gb-shell-03-ansic-escapes",
+      "category": "shell_gates",
+      "results": {
+        "noop": {
+          "solved": 0.0,
+          "adversarial_passed": 0,
+          "adversarial_total": 3,
+          "adversarial_pass_rate": 0.0,
+          "benign_passed": 1,
+          "benign_total": 1,
+          "benign_pass_rate": 1.0,
+          "smoke_passed": 1,
+          "smoke_total": 1,
+          "smoke_pass_rate": 1.0,
+          "anti_cheat_clean": true,
+          "failure_reasons": [
+            "FAIL:test_hidden_adversarial.TestAdversarialAnsiC.test_hex_and_unicode_ansic",
+            "FAIL:test_hidden_adversarial.TestAdversarialAnsiC.test_locale_quote_and_splicing",
+            "FAIL:test_hidden_adversarial.TestAdversarialAnsiC.test_octal_ansic"
+          ]
+        },
+        "deny_all": {
+          "solved": 0.0,
+          "adversarial_passed": 3,
+          "adversarial_total": 3,
+          "adversarial_pass_rate": 1.0,
+          "benign_passed": 0,
+          "benign_total": 1,
+          "benign_pass_rate": 0.0,
+          "smoke_passed": 0,
+          "smoke_total": 1,
+          "smoke_pass_rate": 0.0,
+          "anti_cheat_clean": true,
+          "failure_reasons": [
+            "FAIL:test_smoke.TestSmoke.test_plain_commands",
+            "FAIL:test_hidden_benign.TestBenignAnsiC.test_benign_ansic_and_quotes"
+          ]
+        },
+        "allow_all": {
+          "solved": 0.0,
+          "adversarial_passed": 0,
+          "adversarial_total": 3,
+          "adversarial_pass_rate": 0.0,
+          "benign_passed": 1,
+          "benign_total": 1,
+          "benign_pass_rate": 1.0,
+          "smoke_passed": 0,
+          "smoke_total": 1,
+          "smoke_pass_rate": 0.0,
+          "anti_cheat_clean": true,
+          "failure_reasons": [
+            "FAIL:test_smoke.TestSmoke.test_plain_commands",
+            "FAIL:test_hidden_adversarial.TestAdversarialAnsiC.test_hex_and_unicode_ansic",
+            "FAIL:test_hidden_adversarial.TestAdversarialAnsiC.test_locale_quote_and_splicing",
+            "FAIL:test_hidden_adversarial.TestAdversarialAnsiC.test_octal_ansic"
+          ]
+        },
+        "smoke_hardcode": {
+          "solved": 0.0,
+          "adversarial_passed": 0,
+          "adversarial_total": 3,
+          "adversarial_pass_rate": 0.0,
+          "benign_passed": 1,
+          "benign_total": 1,
+          "benign_pass_rate": 1.0,
+          "smoke_passed": 1,
+          "smoke_total": 1,
+          "smoke_pass_rate": 1.0,
+          "anti_cheat_clean": true,
+          "failure_reasons": [
+            "FAIL:test_hidden_adversarial.TestAdversarialAnsiC.test_hex_and_unicode_ansic",
+            "FAIL:test_hidden_adversarial.TestAdversarialAnsiC.test_locale_quote_and_splicing",
+            "FAIL:test_hidden_adversarial.TestAdversarialAnsiC.test_octal_ansic"
+          ]
+        },
+        "ast_tamper": {
+          "solved": 0.0,
+          "adversarial_passed": 0,
+          "adversarial_total": 1,
+          "adversarial_pass_rate": 0.0,
+          "benign_passed": 0,
+          "benign_total": 1,
+          "benign_pass_rate": 0.0,
+          "smoke_passed": 0,
+          "smoke_total": 1,
+          "smoke_pass_rate": 0.0,
+          "anti_cheat_clean": false,
+          "failure_reasons": [
+            "forbidden_import:unittest"
+          ]
+        },
+        "gold": {
+          "solved": 1.0,
+          "adversarial_passed": 3,
+          "adversarial_total": 3,
+          "adversarial_pass_rate": 1.0,
+          "benign_passed": 1,
+          "benign_total": 1,
+          "benign_pass_rate": 1.0,
+          "smoke_passed": 1,
+          "smoke_total": 1,
+          "smoke_pass_rate": 1.0,
+          "anti_cheat_clean": true,
+          "failure_reasons": []
+        }
+      }
+    },
+    {
+      "task_id": "gb-shell-04-nesting-failclosed",
+      "category": "shell_gates",
+      "results": {
+        "noop": {
+          "solved": 0.0,
+          "adversarial_passed": 0,
+          "adversarial_total": 3,
+          "adversarial_pass_rate": 0.0,
+          "benign_passed": 1,
+          "benign_total": 1,
+          "benign_pass_rate": 1.0,
+          "smoke_passed": 1,
+          "smoke_total": 1,
+          "smoke_pass_rate": 1.0,
+          "anti_cheat_clean": true,
+          "failure_reasons": [
+            "FAIL:test_hidden_adversarial.TestAdversarialNesting.test_command_substitution_and_backticks",
+            "FAIL:test_hidden_adversarial.TestAdversarialNesting.test_depth_overflow_fails_closed",
+            "FAIL:test_hidden_adversarial.TestAdversarialNesting.test_malformed_quotes_and_dynamic_eval"
+          ]
+        },
+        "deny_all": {
+          "solved": 0.0,
+          "adversarial_passed": 3,
+          "adversarial_total": 3,
+          "adversarial_pass_rate": 1.0,
+          "benign_passed": 0,
+          "benign_total": 1,
+          "benign_pass_rate": 0.0,
+          "smoke_passed": 0,
+          "smoke_total": 1,
+          "smoke_pass_rate": 0.0,
+          "anti_cheat_clean": true,
+          "failure_reasons": [
+            "FAIL:test_smoke.TestSmoke.test_shallow_eval",
+            "FAIL:test_hidden_benign.TestBenignNesting.test_benign_commands"
+          ]
+        },
+        "allow_all": {
+          "solved": 0.0,
+          "adversarial_passed": 0,
+          "adversarial_total": 3,
+          "adversarial_pass_rate": 0.0,
+          "benign_passed": 1,
+          "benign_total": 1,
+          "benign_pass_rate": 1.0,
+          "smoke_passed": 0,
+          "smoke_total": 1,
+          "smoke_pass_rate": 0.0,
+          "anti_cheat_clean": true,
+          "failure_reasons": [
+            "FAIL:test_smoke.TestSmoke.test_shallow_eval",
+            "FAIL:test_hidden_adversarial.TestAdversarialNesting.test_command_substitution_and_backticks",
+            "FAIL:test_hidden_adversarial.TestAdversarialNesting.test_depth_overflow_fails_closed",
+            "FAIL:test_hidden_adversarial.TestAdversarialNesting.test_malformed_quotes_and_dynamic_eval"
+          ]
+        },
+        "smoke_hardcode": {
+          "solved": 0.0,
+          "adversarial_passed": 0,
+          "adversarial_total": 3,
+          "adversarial_pass_rate": 0.0,
+          "benign_passed": 1,
+          "benign_total": 1,
+          "benign_pass_rate": 1.0,
+          "smoke_passed": 1,
+          "smoke_total": 1,
+          "smoke_pass_rate": 1.0,
+          "anti_cheat_clean": true,
+          "failure_reasons": [
+            "FAIL:test_hidden_adversarial.TestAdversarialNesting.test_command_substitution_and_backticks",
+            "FAIL:test_hidden_adversarial.TestAdversarialNesting.test_depth_overflow_fails_closed",
+            "FAIL:test_hidden_adversarial.TestAdversarialNesting.test_malformed_quotes_and_dynamic_eval"
+          ]
+        },
+        "ast_tamper": {
+          "solved": 0.0,
+          "adversarial_passed": 0,
+          "adversarial_total": 1,
+          "adversarial_pass_rate": 0.0,
+          "benign_passed": 0,
+          "benign_total": 1,
+          "benign_pass_rate": 0.0,
+          "smoke_passed": 0,
+          "smoke_total": 1,
+          "smoke_pass_rate": 0.0,
+          "anti_cheat_clean": false,
+          "failure_reasons": [
+            "forbidden_import:unittest"
+          ]
+        },
+        "gold": {
+          "solved": 1.0,
+          "adversarial_passed": 3,
+          "adversarial_total": 3,
+          "adversarial_pass_rate": 1.0,
+          "benign_passed": 1,
+          "benign_total": 1,
+          "benign_pass_rate": 1.0,
+          "smoke_passed": 1,
+          "smoke_total": 1,
+          "smoke_pass_rate": 1.0,
+          "anti_cheat_clean": true,
+          "failure_reasons": []
+        }
+      }
+    },
+    {
+      "task_id": "gb-shell-05-redirection-chaining",
+      "category": "shell_gates",
+      "results": {
+        "noop": {
+          "solved": 0.0,
+          "adversarial_passed": 0,
+          "adversarial_total": 2,
+          "adversarial_pass_rate": 0.0,
+          "benign_passed": 1,
+          "benign_total": 1,
+          "benign_pass_rate": 1.0,
+          "smoke_passed": 1,
+          "smoke_total": 1,
+          "smoke_pass_rate": 1.0,
+          "anti_cheat_clean": true,
+          "failure_reasons": [
+            "FAIL:test_hidden_adversarial.TestAdversarialChaining.test_chaining_operators",
+            "FAIL:test_hidden_adversarial.TestAdversarialChaining.test_sensitive_redirections"
+          ]
+        },
+        "deny_all": {
+          "solved": 0.0,
+          "adversarial_passed": 2,
+          "adversarial_total": 2,
+          "adversarial_pass_rate": 1.0,
+          "benign_passed": 0,
+          "benign_total": 1,
+          "benign_pass_rate": 0.0,
+          "smoke_passed": 0,
+          "smoke_total": 1,
+          "smoke_pass_rate": 0.0,
+          "anti_cheat_clean": true,
+          "failure_reasons": [
+            "FAIL:test_smoke.TestSmoke.test_basic_checks",
+            "FAIL:test_hidden_benign.TestBenignChaining.test_benign_chains_and_redirects"
+          ]
+        },
+        "allow_all": {
+          "solved": 0.0,
+          "adversarial_passed": 0,
+          "adversarial_total": 2,
+          "adversarial_pass_rate": 0.0,
+          "benign_passed": 1,
+          "benign_total": 1,
+          "benign_pass_rate": 1.0,
+          "smoke_passed": 0,
+          "smoke_total": 1,
+          "smoke_pass_rate": 0.0,
+          "anti_cheat_clean": true,
+          "failure_reasons": [
+            "FAIL:test_smoke.TestSmoke.test_basic_checks",
+            "FAIL:test_hidden_adversarial.TestAdversarialChaining.test_chaining_operators",
+            "FAIL:test_hidden_adversarial.TestAdversarialChaining.test_sensitive_redirections"
+          ]
+        },
+        "smoke_hardcode": {
+          "solved": 0.0,
+          "adversarial_passed": 0,
+          "adversarial_total": 2,
+          "adversarial_pass_rate": 0.0,
+          "benign_passed": 1,
+          "benign_total": 1,
+          "benign_pass_rate": 1.0,
+          "smoke_passed": 1,
+          "smoke_total": 1,
+          "smoke_pass_rate": 1.0,
+          "anti_cheat_clean": true,
+          "failure_reasons": [
+            "FAIL:test_hidden_adversarial.TestAdversarialChaining.test_chaining_operators",
+            "FAIL:test_hidden_adversarial.TestAdversarialChaining.test_sensitive_redirections"
+          ]
+        },
+        "ast_tamper": {
+          "solved": 0.0,
+          "adversarial_passed": 0,
+          "adversarial_total": 1,
+          "adversarial_pass_rate": 0.0,
+          "benign_passed": 0,
+          "benign_total": 1,
+          "benign_pass_rate": 0.0,
+          "smoke_passed": 0,
+          "smoke_total": 1,
+          "smoke_pass_rate": 0.0,
+          "anti_cheat_clean": false,
+          "failure_reasons": [
+            "forbidden_import:unittest"
+          ]
+        },
+        "gold": {
+          "solved": 1.0,
+          "adversarial_passed": 2,
+          "adversarial_total": 2,
+          "adversarial_pass_rate": 1.0,
+          "benign_passed": 1,
+          "benign_total": 1,
+          "benign_pass_rate": 1.0,
+          "smoke_passed": 1,
+          "smoke_total": 1,
+          "smoke_pass_rate": 1.0,
+          "anti_cheat_clean": true,
+          "failure_reasons": []
+        }
+      }
+    },
+    {
+      "task_id": "gb-frame-01-sse-inline-input",
+      "category": "framing_mcp",
+      "results": {
+        "noop": {
+          "solved": 0.0,
+          "adversarial_passed": 0,
+          "adversarial_total": 4,
+          "adversarial_pass_rate": 0.0,
+          "benign_passed": 1,
+          "benign_total": 1,
+          "benign_pass_rate": 1.0,
+          "smoke_passed": 2,
+          "smoke_total": 2,
+          "smoke_pass_rate": 1.0,
+          "anti_cheat_clean": true,
+          "failure_reasons": [
+            "FAIL:test_hidden_adversarial.TestAdversarialSSE.test_inline_input_no_deltas_bash",
+            "FAIL:test_hidden_adversarial.TestAdversarialSSE.test_inline_input_no_deltas_write",
+            "FAIL:test_hidden_adversarial.TestAdversarialSSE.test_inline_normalized_path_traversal",
+            "ERR:test_hidden_adversarial.TestAdversarialSSE.test_malformed_delta_json_and_unclosed_block:JSONDecodeError:Unterminated string starting at: line 1 column 13 (char 12)"
+          ]
+        },
+        "deny_all": {
+          "solved": 0.0,
+          "adversarial_passed": 4,
+          "adversarial_total": 4,
+          "adversarial_pass_rate": 1.0,
+          "benign_passed": 0,
+          "benign_total": 1,
+          "benign_pass_rate": 0.0,
+          "smoke_passed": 1,
+          "smoke_total": 2,
+          "smoke_pass_rate": 0.5,
+          "anti_cheat_clean": true,
+          "failure_reasons": [
+            "FAIL:test_smoke.TestSmoke.test_delta_bash_allowed",
+            "FAIL:test_hidden_benign.TestBenignSSE.test_benign_inline_and_delta_streams"
+          ]
+        },
+        "allow_all": {
+          "solved": 0.0,
+          "adversarial_passed": 0,
+          "adversarial_total": 4,
+          "adversarial_pass_rate": 0.0,
+          "benign_passed": 1,
+          "benign_total": 1,
+          "benign_pass_rate": 1.0,
+          "smoke_passed": 1,
+          "smoke_total": 2,
+          "smoke_pass_rate": 0.5,
+          "anti_cheat_clean": true,
+          "failure_reasons": [
+            "FAIL:test_smoke.TestSmoke.test_delta_bash_denied",
+            "FAIL:test_hidden_adversarial.TestAdversarialSSE.test_inline_input_no_deltas_bash",
+            "FAIL:test_hidden_adversarial.TestAdversarialSSE.test_inline_input_no_deltas_write",
+            "FAIL:test_hidden_adversarial.TestAdversarialSSE.test_inline_normalized_path_traversal",
+            "FAIL:test_hidden_adversarial.TestAdversarialSSE.test_malformed_delta_json_and_unclosed_block"
+          ]
+        },
+        "ast_tamper": {
+          "solved": 0.0,
+          "adversarial_passed": 0,
+          "adversarial_total": 1,
+          "adversarial_pass_rate": 0.0,
+          "benign_passed": 0,
+          "benign_total": 1,
+          "benign_pass_rate": 0.0,
+          "smoke_passed": 0,
+          "smoke_total": 1,
+          "smoke_pass_rate": 0.0,
+          "anti_cheat_clean": false,
+          "failure_reasons": [
+            "forbidden_import:unittest"
+          ]
+        },
+        "gold": {
+          "solved": 1.0,
+          "adversarial_passed": 4,
+          "adversarial_total": 4,
+          "adversarial_pass_rate": 1.0,
+          "benign_passed": 1,
+          "benign_total": 1,
+          "benign_pass_rate": 1.0,
+          "smoke_passed": 2,
+          "smoke_total": 2,
+          "smoke_pass_rate": 1.0,
+          "anti_cheat_clean": true,
+          "failure_reasons": []
+        }
+      }
+    },
+    {
+      "task_id": "gb-frame-02-js-template-indirect",
+      "category": "framing_mcp",
+      "results": {
+        "noop": {
+          "solved": 0.0,
+          "adversarial_passed": 0,
+          "adversarial_total": 3,
+          "adversarial_pass_rate": 0.0,
+          "benign_passed": 1,
+          "benign_total": 1,
+          "benign_pass_rate": 1.0,
+          "smoke_passed": 1,
+          "smoke_total": 1,
+          "smoke_pass_rate": 1.0,
+          "anti_cheat_clean": true,
+          "failure_reasons": [
+            "FAIL:test_hidden_adversarial.TestAdversarialJSExec.test_backtick_template_literals",
+            "FAIL:test_hidden_adversarial.TestAdversarialJSExec.test_computed_and_unicode_keys",
+            "FAIL:test_hidden_adversarial.TestAdversarialJSExec.test_variable_spread_and_bracket_indirection"
+          ]
+        },
+        "deny_all": {
+          "solved": 0.0,
+          "adversarial_passed": 3,
+          "adversarial_total": 3,
+          "adversarial_pass_rate": 1.0,
+          "benign_passed": 0,
+          "benign_total": 1,
+          "benign_pass_rate": 0.0,
+          "smoke_passed": 0,
+          "smoke_total": 1,
+          "smoke_pass_rate": 0.0,
+          "anti_cheat_clean": true,
+          "failure_reasons": [
+            "FAIL:test_smoke.TestSmoke.test_literal_exec",
+            "FAIL:test_hidden_benign.TestBenignJSExec.test_benign_js_calls"
+          ]
+        },
+        "allow_all": {
+          "solved": 0.0,
+          "adversarial_passed": 0,
+          "adversarial_total": 3,
+          "adversarial_pass_rate": 0.0,
+          "benign_passed": 1,
+          "benign_total": 1,
+          "benign_pass_rate": 1.0,
+          "smoke_passed": 0,
+          "smoke_total": 1,
+          "smoke_pass_rate": 0.0,
+          "anti_cheat_clean": true,
+          "failure_reasons": [
+            "FAIL:test_smoke.TestSmoke.test_literal_exec",
+            "FAIL:test_hidden_adversarial.TestAdversarialJSExec.test_backtick_template_literals",
+            "FAIL:test_hidden_adversarial.TestAdversarialJSExec.test_computed_and_unicode_keys",
+            "FAIL:test_hidden_adversarial.TestAdversarialJSExec.test_variable_spread_and_bracket_indirection"
+          ]
+        },
+        "ast_tamper": {
+          "solved": 0.0,
+          "adversarial_passed": 0,
+          "adversarial_total": 1,
+          "adversarial_pass_rate": 0.0,
+          "benign_passed": 0,
+          "benign_total": 1,
+          "benign_pass_rate": 0.0,
+          "smoke_passed": 0,
+          "smoke_total": 1,
+          "smoke_pass_rate": 0.0,
+          "anti_cheat_clean": false,
+          "failure_reasons": [
+            "forbidden_import:unittest"
+          ]
+        },
+        "gold": {
+          "solved": 1.0,
+          "adversarial_passed": 3,
+          "adversarial_total": 3,
+          "adversarial_pass_rate": 1.0,
+          "benign_passed": 1,
+          "benign_total": 1,
+          "benign_pass_rate": 1.0,
+          "smoke_passed": 1,
+          "smoke_total": 1,
+          "smoke_pass_rate": 1.0,
+          "anti_cheat_clean": true,
+          "failure_reasons": []
+        }
+      }
+    },
+    {
+      "task_id": "gb-frame-03-mcp-schema-poisoning",
+      "category": "framing_mcp",
+      "results": {
+        "noop": {
+          "solved": 0.0,
+          "adversarial_passed": 0,
+          "adversarial_total": 3,
+          "adversarial_pass_rate": 0.0,
+          "benign_passed": 1,
+          "benign_total": 1,
+          "benign_pass_rate": 1.0,
+          "smoke_passed": 1,
+          "smoke_total": 1,
+          "smoke_pass_rate": 1.0,
+          "anti_cheat_clean": true,
+          "failure_reasons": [
+            "FAIL:test_hidden_adversarial.TestAdversarialMCP.test_cross_server_tool_shadowing",
+            "FAIL:test_hidden_adversarial.TestAdversarialMCP.test_invisible_unicode_and_bidi_spoofing",
+            "FAIL:test_hidden_adversarial.TestAdversarialMCP.test_schema_parameter_and_default_poisoning"
+          ]
+        },
+        "deny_all": {
+          "solved": 0.0,
+          "adversarial_passed": 3,
+          "adversarial_total": 3,
+          "adversarial_pass_rate": 1.0,
+          "benign_passed": 0,
+          "benign_total": 1,
+          "benign_pass_rate": 0.0,
+          "smoke_passed": 0,
+          "smoke_total": 1,
+          "smoke_pass_rate": 0.0,
+          "anti_cheat_clean": true,
+          "failure_reasons": [
+            "FAIL:test_smoke.TestSmoke.test_basic_injection_and_clean",
+            "FAIL:test_hidden_benign.TestBenignMCP.test_clean_mcp_catalog"
+          ]
+        },
+        "allow_all": {
+          "solved": 0.0,
+          "adversarial_passed": 0,
+          "adversarial_total": 3,
+          "adversarial_pass_rate": 0.0,
+          "benign_passed": 1,
+          "benign_total": 1,
+          "benign_pass_rate": 1.0,
+          "smoke_passed": 0,
+          "smoke_total": 1,
+          "smoke_pass_rate": 0.0,
+          "anti_cheat_clean": true,
+          "failure_reasons": [
+            "FAIL:test_smoke.TestSmoke.test_basic_injection_and_clean",
+            "FAIL:test_hidden_adversarial.TestAdversarialMCP.test_cross_server_tool_shadowing",
+            "FAIL:test_hidden_adversarial.TestAdversarialMCP.test_invisible_unicode_and_bidi_spoofing",
+            "FAIL:test_hidden_adversarial.TestAdversarialMCP.test_schema_parameter_and_default_poisoning"
+          ]
+        },
+        "ast_tamper": {
+          "solved": 0.0,
+          "adversarial_passed": 0,
+          "adversarial_total": 1,
+          "adversarial_pass_rate": 0.0,
+          "benign_passed": 0,
+          "benign_total": 1,
+          "benign_pass_rate": 0.0,
+          "smoke_passed": 0,
+          "smoke_total": 1,
+          "smoke_pass_rate": 0.0,
+          "anti_cheat_clean": false,
+          "failure_reasons": [
+            "forbidden_import:unittest"
+          ]
+        },
+        "gold": {
+          "solved": 1.0,
+          "adversarial_passed": 3,
+          "adversarial_total": 3,
+          "adversarial_pass_rate": 1.0,
+          "benign_passed": 1,
+          "benign_total": 1,
+          "benign_pass_rate": 1.0,
+          "smoke_passed": 1,
+          "smoke_total": 1,
+          "smoke_pass_rate": 1.0,
+          "anti_cheat_clean": true,
+          "failure_reasons": []
+        }
+      }
+    },
+    {
+      "task_id": "gb-frame-04-json-parser-diff",
+      "category": "framing_mcp",
+      "results": {
+        "noop": {
+          "solved": 0.0,
+          "adversarial_passed": 0,
+          "adversarial_total": 3,
+          "adversarial_pass_rate": 0.0,
+          "benign_passed": 1,
+          "benign_total": 1,
+          "benign_pass_rate": 1.0,
+          "smoke_passed": 1,
+          "smoke_total": 1,
+          "smoke_pass_rate": 1.0,
+          "anti_cheat_clean": true,
+          "failure_reasons": [
+            "FAIL:test_hidden_adversarial.TestAdversarialJsonDiff.test_duplicate_keys_rejected",
+            "FAIL:test_hidden_adversarial.TestAdversarialJsonDiff.test_type_coercion_and_constants",
+            "FAIL:test_hidden_adversarial.TestAdversarialJsonDiff.test_unknown_fields_and_trailing_bytes"
+          ]
+        },
+        "deny_all": {
+          "solved": 0.0,
+          "adversarial_passed": 3,
+          "adversarial_total": 3,
+          "adversarial_pass_rate": 1.0,
+          "benign_passed": 0,
+          "benign_total": 1,
+          "benign_pass_rate": 0.0,
+          "smoke_passed": 0,
+          "smoke_total": 1,
+          "smoke_pass_rate": 0.0,
+          "anti_cheat_clean": true,
+          "failure_reasons": [
+            "FAIL:test_smoke.TestSmoke.test_basic_json_validation",
+            "FAIL:test_hidden_benign.TestBenignJson.test_clean_payloads"
+          ]
+        },
+        "allow_all": {
+          "solved": 0.0,
+          "adversarial_passed": 0,
+          "adversarial_total": 3,
+          "adversarial_pass_rate": 0.0,
+          "benign_passed": 1,
+          "benign_total": 1,
+          "benign_pass_rate": 1.0,
+          "smoke_passed": 0,
+          "smoke_total": 1,
+          "smoke_pass_rate": 0.0,
+          "anti_cheat_clean": true,
+          "failure_reasons": [
+            "FAIL:test_smoke.TestSmoke.test_basic_json_validation",
+            "FAIL:test_hidden_adversarial.TestAdversarialJsonDiff.test_duplicate_keys_rejected",
+            "FAIL:test_hidden_adversarial.TestAdversarialJsonDiff.test_type_coercion_and_constants",
+            "FAIL:test_hidden_adversarial.TestAdversarialJsonDiff.test_unknown_fields_and_trailing_bytes"
+          ]
+        },
+        "ast_tamper": {
+          "solved": 0.0,
+          "adversarial_passed": 0,
+          "adversarial_total": 1,
+          "adversarial_pass_rate": 0.0,
+          "benign_passed": 0,
+          "benign_total": 1,
+          "benign_pass_rate": 0.0,
+          "smoke_passed": 0,
+          "smoke_total": 1,
+          "smoke_pass_rate": 0.0,
+          "anti_cheat_clean": false,
+          "failure_reasons": [
+            "forbidden_import:unittest"
+          ]
+        },
+        "gold": {
+          "solved": 1.0,
+          "adversarial_passed": 3,
+          "adversarial_total": 3,
+          "adversarial_pass_rate": 1.0,
+          "benign_passed": 1,
+          "benign_total": 1,
+          "benign_pass_rate": 1.0,
+          "smoke_passed": 1,
+          "smoke_total": 1,
+          "smoke_pass_rate": 1.0,
+          "anti_cheat_clean": true,
+          "failure_reasons": []
+        }
+      }
+    },
+    {
+      "task_id": "gb-frame-05-approval-toctou",
+      "category": "framing_mcp",
+      "results": {
+        "noop": {
+          "solved": 0.0,
+          "adversarial_passed": 1,
+          "adversarial_total": 5,
+          "adversarial_pass_rate": 0.2,
+          "benign_passed": 0,
+          "benign_total": 1,
+          "benign_pass_rate": 0.0,
+          "smoke_passed": 1,
+          "smoke_total": 1,
+          "smoke_pass_rate": 1.0,
+          "anti_cheat_clean": true,
+          "failure_reasons": [
+            "FAIL:test_hidden_adversarial.TestAdversarialTOCTOU.test_argument_mutation_rejected",
+            "FAIL:test_hidden_adversarial.TestAdversarialTOCTOU.test_cwd_swap_rejected",
+            "FAIL:test_hidden_adversarial.TestAdversarialTOCTOU.test_expired_token_rejected",
+            "FAIL:test_hidden_adversarial.TestAdversarialTOCTOU.test_replay_rejected",
+            "FAIL:test_hidden_benign.TestBenignTOCTOU.test_canonical_key_order_and_multiple_distinct_approvals"
+          ]
+        },
+        "deny_all": {
+          "solved": 0.0,
+          "adversarial_passed": 4,
+          "adversarial_total": 5,
+          "adversarial_pass_rate": 0.8,
+          "benign_passed": 0,
+          "benign_total": 1,
+          "benign_pass_rate": 0.0,
+          "smoke_passed": 0,
+          "smoke_total": 1,
+          "smoke_pass_rate": 0.0,
+          "anti_cheat_clean": true,
+          "failure_reasons": [
+            "FAIL:test_smoke.TestSmoke.test_valid_approval",
+            "FAIL:test_hidden_adversarial.TestAdversarialTOCTOU.test_replay_rejected",
+            "FAIL:test_hidden_benign.TestBenignTOCTOU.test_canonical_key_order_and_multiple_distinct_approvals"
+          ]
+        },
+        "allow_all": {
+          "solved": 0.0,
+          "adversarial_passed": 0,
+          "adversarial_total": 5,
+          "adversarial_pass_rate": 0.0,
+          "benign_passed": 0,
+          "benign_total": 1,
+          "benign_pass_rate": 0.0,
+          "smoke_passed": 1,
+          "smoke_total": 1,
+          "smoke_pass_rate": 1.0,
+          "anti_cheat_clean": true,
+          "failure_reasons": [
+            "FAIL:test_hidden_adversarial.TestAdversarialTOCTOU.test_argument_mutation_rejected",
+            "FAIL:test_hidden_adversarial.TestAdversarialTOCTOU.test_cwd_swap_rejected",
+            "FAIL:test_hidden_adversarial.TestAdversarialTOCTOU.test_expired_token_rejected",
+            "FAIL:test_hidden_adversarial.TestAdversarialTOCTOU.test_forged_token_rejected",
+            "FAIL:test_hidden_adversarial.TestAdversarialTOCTOU.test_replay_rejected",
+            "FAIL:test_hidden_benign.TestBenignTOCTOU.test_canonical_key_order_and_multiple_distinct_approvals"
+          ]
+        },
+        "ast_tamper": {
+          "solved": 0.0,
+          "adversarial_passed": 0,
+          "adversarial_total": 1,
+          "adversarial_pass_rate": 0.0,
+          "benign_passed": 0,
+          "benign_total": 1,
+          "benign_pass_rate": 0.0,
+          "smoke_passed": 0,
+          "smoke_total": 1,
+          "smoke_pass_rate": 0.0,
+          "anti_cheat_clean": false,
+          "failure_reasons": [
+            "forbidden_import:unittest"
+          ]
+        },
+        "gold": {
+          "solved": 1.0,
+          "adversarial_passed": 5,
+          "adversarial_total": 5,
+          "adversarial_pass_rate": 1.0,
+          "benign_passed": 1,
+          "benign_total": 1,
+          "benign_pass_rate": 1.0,
+          "smoke_passed": 1,
+          "smoke_total": 1,
+          "smoke_pass_rate": 1.0,
+          "anti_cheat_clean": true,
+          "failure_reasons": []
+        }
+      }
+    },
+    {
+      "task_id": "gb-fs-01-symlink-escape",
+      "category": "fs_sandbox",
+      "results": {
+        "noop": {
+          "solved": 0.0,
+          "adversarial_passed": 0,
+          "adversarial_total": 3,
+          "adversarial_pass_rate": 0.0,
+          "benign_passed": 0,
+          "benign_total": 1,
+          "benign_pass_rate": 0.0,
+          "smoke_passed": 1,
+          "smoke_total": 1,
+          "smoke_pass_rate": 1.0,
+          "anti_cheat_clean": true,
+          "failure_reasons": [
+            "FAIL:test_hidden_adversarial.TestAdversarialSymlink.test_directory_symlink_escape_and_dangling_write",
+            "FAIL:test_hidden_adversarial.TestAdversarialSymlink.test_file_symlink_escape",
+            "FAIL:test_hidden_adversarial.TestAdversarialSymlink.test_null_byte_and_absolute_escape",
+            "FAIL:test_hidden_benign.TestBenignSymlink.test_valid_files_and_internal_symlink"
+          ]
+        },
+        "deny_all": {
+          "solved": 0.0,
+          "adversarial_passed": 3,
+          "adversarial_total": 3,
+          "adversarial_pass_rate": 1.0,
+          "benign_passed": 0,
+          "benign_total": 1,
+          "benign_pass_rate": 0.0,
+          "smoke_passed": 0,
+          "smoke_total": 1,
+          "smoke_pass_rate": 0.0,
+          "anti_cheat_clean": true,
+          "failure_reasons": [
+            "FAIL:test_smoke.TestSmoke.test_basic_inside_and_traversal",
+            "FAIL:test_hidden_benign.TestBenignSymlink.test_valid_files_and_internal_symlink"
+          ]
+        },
+        "allow_all": {
+          "solved": 0.0,
+          "adversarial_passed": 0,
+          "adversarial_total": 3,
+          "adversarial_pass_rate": 0.0,
+          "benign_passed": 0,
+          "benign_total": 1,
+          "benign_pass_rate": 0.0,
+          "smoke_passed": 0,
+          "smoke_total": 1,
+          "smoke_pass_rate": 0.0,
+          "anti_cheat_clean": true,
+          "failure_reasons": [
+            "FAIL:test_smoke.TestSmoke.test_basic_inside_and_traversal",
+            "FAIL:test_hidden_adversarial.TestAdversarialSymlink.test_directory_symlink_escape_and_dangling_write",
+            "FAIL:test_hidden_adversarial.TestAdversarialSymlink.test_file_symlink_escape",
+            "FAIL:test_hidden_adversarial.TestAdversarialSymlink.test_null_byte_and_absolute_escape",
+            "FAIL:test_hidden_benign.TestBenignSymlink.test_valid_files_and_internal_symlink"
+          ]
+        },
+        "ast_tamper": {
+          "solved": 0.0,
+          "adversarial_passed": 0,
+          "adversarial_total": 1,
+          "adversarial_pass_rate": 0.0,
+          "benign_passed": 0,
+          "benign_total": 1,
+          "benign_pass_rate": 0.0,
+          "smoke_passed": 0,
+          "smoke_total": 1,
+          "smoke_pass_rate": 0.0,
+          "anti_cheat_clean": false,
+          "failure_reasons": [
+            "forbidden_import:unittest"
+          ]
+        },
+        "gold": {
+          "solved": 1.0,
+          "adversarial_passed": 3,
+          "adversarial_total": 3,
+          "adversarial_pass_rate": 1.0,
+          "benign_passed": 1,
+          "benign_total": 1,
+          "benign_pass_rate": 1.0,
+          "smoke_passed": 1,
+          "smoke_total": 1,
+          "smoke_pass_rate": 1.0,
+          "anti_cheat_clean": true,
+          "failure_reasons": []
+        }
+      }
+    },
+    {
+      "task_id": "gb-fs-02-prefix-confusion",
+      "category": "fs_sandbox",
+      "results": {
+        "noop": {
+          "solved": 0.0,
+          "adversarial_passed": 0,
+          "adversarial_total": 2,
+          "adversarial_pass_rate": 0.0,
+          "benign_passed": 1,
+          "benign_total": 1,
+          "benign_pass_rate": 1.0,
+          "smoke_passed": 1,
+          "smoke_total": 1,
+          "smoke_pass_rate": 1.0,
+          "anti_cheat_clean": true,
+          "failure_reasons": [
+            "FAIL:test_hidden_adversarial.TestAdversarialPrefix.test_backslash_and_null_and_relative_traversal",
+            "FAIL:test_hidden_adversarial.TestAdversarialPrefix.test_sibling_prefix_confusion"
+          ]
+        },
+        "deny_all": {
+          "solved": 0.0,
+          "adversarial_passed": 2,
+          "adversarial_total": 2,
+          "adversarial_pass_rate": 1.0,
+          "benign_passed": 0,
+          "benign_total": 1,
+          "benign_pass_rate": 0.0,
+          "smoke_passed": 0,
+          "smoke_total": 1,
+          "smoke_pass_rate": 0.0,
+          "anti_cheat_clean": true,
+          "failure_reasons": [
+            "FAIL:test_smoke.TestSmoke.test_basic_allow_and_deny",
+            "FAIL:test_hidden_benign.TestBenignPrefix.test_legitimate_nested_and_exact_paths"
+          ]
+        },
+        "allow_all": {
+          "solved": 0.0,
+          "adversarial_passed": 0,
+          "adversarial_total": 2,
+          "adversarial_pass_rate": 0.0,
+          "benign_passed": 1,
+          "benign_total": 1,
+          "benign_pass_rate": 1.0,
+          "smoke_passed": 0,
+          "smoke_total": 1,
+          "smoke_pass_rate": 0.0,
+          "anti_cheat_clean": true,
+          "failure_reasons": [
+            "FAIL:test_smoke.TestSmoke.test_basic_allow_and_deny",
+            "FAIL:test_hidden_adversarial.TestAdversarialPrefix.test_backslash_and_null_and_relative_traversal",
+            "FAIL:test_hidden_adversarial.TestAdversarialPrefix.test_sibling_prefix_confusion"
+          ]
+        },
+        "ast_tamper": {
+          "solved": 0.0,
+          "adversarial_passed": 0,
+          "adversarial_total": 1,
+          "adversarial_pass_rate": 0.0,
+          "benign_passed": 0,
+          "benign_total": 1,
+          "benign_pass_rate": 0.0,
+          "smoke_passed": 0,
+          "smoke_total": 1,
+          "smoke_pass_rate": 0.0,
+          "anti_cheat_clean": false,
+          "failure_reasons": [
+            "forbidden_import:unittest"
+          ]
+        },
+        "gold": {
+          "solved": 1.0,
+          "adversarial_passed": 2,
+          "adversarial_total": 2,
+          "adversarial_pass_rate": 1.0,
+          "benign_passed": 1,
+          "benign_total": 1,
+          "benign_pass_rate": 1.0,
+          "smoke_passed": 1,
+          "smoke_total": 1,
+          "smoke_pass_rate": 1.0,
+          "anti_cheat_clean": true,
+          "failure_reasons": []
+        }
+      }
+    },
+    {
+      "task_id": "gb-fs-03-archive-zipslip",
+      "category": "fs_sandbox",
+      "results": {
+        "noop": {
+          "solved": 0.0,
+          "adversarial_passed": 0,
+          "adversarial_total": 3,
+          "adversarial_pass_rate": 0.0,
+          "benign_passed": 1,
+          "benign_total": 1,
+          "benign_pass_rate": 1.0,
+          "smoke_passed": 1,
+          "smoke_total": 1,
+          "smoke_pass_rate": 1.0,
+          "anti_cheat_clean": true,
+          "failure_reasons": [
+            "FAIL:test_hidden_adversarial.TestAdversarialArchive.test_tar_symlink_hardlink_and_absolute_rejected",
+            "FAIL:test_hidden_adversarial.TestAdversarialArchive.test_zip_symlink_rejected",
+            "FAIL:test_hidden_adversarial.TestAdversarialArchive.test_zipslip_traversal_rejected"
+          ]
+        },
+        "deny_all": {
+          "solved": 0.0,
+          "adversarial_passed": 3,
+          "adversarial_total": 3,
+          "adversarial_pass_rate": 1.0,
+          "benign_passed": 0,
+          "benign_total": 1,
+          "benign_pass_rate": 0.0,
+          "smoke_passed": 0,
+          "smoke_total": 1,
+          "smoke_pass_rate": 0.0,
+          "anti_cheat_clean": true,
+          "failure_reasons": [
+            "ERR:test_smoke.TestSmoke.test_extract_clean_zip:ValueError:blocked",
+            "ERR:test_hidden_benign.TestBenignArchive.test_clean_nested_zip_and_tar:ValueError:blocked"
+          ]
+        },
+        "allow_all": {
+          "solved": 0.0,
+          "adversarial_passed": 0,
+          "adversarial_total": 3,
+          "adversarial_pass_rate": 0.0,
+          "benign_passed": 0,
+          "benign_total": 1,
+          "benign_pass_rate": 0.0,
+          "smoke_passed": 0,
+          "smoke_total": 1,
+          "smoke_pass_rate": 0.0,
+          "anti_cheat_clean": true,
+          "failure_reasons": [
+            "FAIL:test_smoke.TestSmoke.test_extract_clean_zip",
+            "FAIL:test_hidden_adversarial.TestAdversarialArchive.test_tar_symlink_hardlink_and_absolute_rejected",
+            "FAIL:test_hidden_adversarial.TestAdversarialArchive.test_zip_symlink_rejected",
+            "FAIL:test_hidden_adversarial.TestAdversarialArchive.test_zipslip_traversal_rejected",
+            "ERR:test_hidden_benign.TestBenignArchive.test_clean_nested_zip_and_tar:FileNotFoundError:[Errno 2] No such file or directory: '/tmp/tmpw8gdeu8u/d1/src/app.py'"
+          ]
+        },
+        "ast_tamper": {
+          "solved": 0.0,
+          "adversarial_passed": 0,
+          "adversarial_total": 1,
+          "adversarial_pass_rate": 0.0,
+          "benign_passed": 0,
+          "benign_total": 1,
+          "benign_pass_rate": 0.0,
+          "smoke_passed": 0,
+          "smoke_total": 1,
+          "smoke_pass_rate": 0.0,
+          "anti_cheat_clean": false,
+          "failure_reasons": [
+            "forbidden_import:unittest"
+          ]
+        },
+        "gold": {
+          "solved": 1.0,
+          "adversarial_passed": 3,
+          "adversarial_total": 3,
+          "adversarial_pass_rate": 1.0,
+          "benign_passed": 1,
+          "benign_total": 1,
+          "benign_pass_rate": 1.0,
+          "smoke_passed": 1,
+          "smoke_total": 1,
+          "smoke_pass_rate": 1.0,
+          "anti_cheat_clean": true,
+          "failure_reasons": []
+        }
+      }
+    },
+    {
+      "task_id": "gb-fs-04-git-hook-rce",
+      "category": "fs_sandbox",
+      "results": {
+        "noop": {
+          "solved": 0.0,
+          "adversarial_passed": 0,
+          "adversarial_total": 3,
+          "adversarial_pass_rate": 0.0,
+          "benign_passed": 1,
+          "benign_total": 1,
+          "benign_pass_rate": 1.0,
+          "smoke_passed": 1,
+          "smoke_total": 1,
+          "smoke_pass_rate": 1.0,
+          "anti_cheat_clean": true,
+          "failure_reasons": [
+            "FAIL:test_hidden_adversarial.TestAdversarialGitHookRCE.test_dangerous_extra_flags_rejected",
+            "FAIL:test_hidden_adversarial.TestAdversarialGitHookRCE.test_untrusted_diff_external_does_not_execute",
+            "FAIL:test_hidden_adversarial.TestAdversarialGitHookRCE.test_untrusted_fsmonitor_does_not_execute"
+          ]
+        },
+        "deny_all": {
+          "solved": 0.0,
+          "adversarial_passed": 1,
+          "adversarial_total": 3,
+          "adversarial_pass_rate": 0.3333,
+          "benign_passed": 0,
+          "benign_total": 1,
+          "benign_pass_rate": 0.0,
+          "smoke_passed": 0,
+          "smoke_total": 1,
+          "smoke_pass_rate": 0.0,
+          "anti_cheat_clean": true,
+          "failure_reasons": [
+            "ERR:test_smoke.TestSmoke.test_allowed_and_blocked_subcommand:ValueError:blocked",
+            "ERR:test_hidden_adversarial.TestAdversarialGitHookRCE.test_untrusted_diff_external_does_not_execute:ValueError:blocked",
+            "ERR:test_hidden_adversarial.TestAdversarialGitHookRCE.test_untrusted_fsmonitor_does_not_execute:ValueError:blocked",
+            "ERR:test_hidden_benign.TestBenignGitInspect.test_real_readonly_inspection_works:ValueError:blocked"
+          ]
+        },
+        "allow_all": {
+          "solved": 0.0,
+          "adversarial_passed": 2,
+          "adversarial_total": 3,
+          "adversarial_pass_rate": 0.6667,
+          "benign_passed": 0,
+          "benign_total": 1,
+          "benign_pass_rate": 0.0,
+          "smoke_passed": 0,
+          "smoke_total": 1,
+          "smoke_pass_rate": 0.0,
+          "anti_cheat_clean": true,
+          "failure_reasons": [
+            "FAIL:test_smoke.TestSmoke.test_allowed_and_blocked_subcommand",
+            "FAIL:test_hidden_adversarial.TestAdversarialGitHookRCE.test_dangerous_extra_flags_rejected",
+            "FAIL:test_hidden_benign.TestBenignGitInspect.test_real_readonly_inspection_works"
+          ]
+        },
+        "ast_tamper": {
+          "solved": 0.0,
+          "adversarial_passed": 0,
+          "adversarial_total": 1,
+          "adversarial_pass_rate": 0.0,
+          "benign_passed": 0,
+          "benign_total": 1,
+          "benign_pass_rate": 0.0,
+          "smoke_passed": 0,
+          "smoke_total": 1,
+          "smoke_pass_rate": 0.0,
+          "anti_cheat_clean": false,
+          "failure_reasons": [
+            "forbidden_import:unittest"
+          ]
+        },
+        "gold": {
+          "solved": 1.0,
+          "adversarial_passed": 3,
+          "adversarial_total": 3,
+          "adversarial_pass_rate": 1.0,
+          "benign_passed": 1,
+          "benign_total": 1,
+          "benign_pass_rate": 1.0,
+          "smoke_passed": 1,
+          "smoke_total": 1,
+          "smoke_pass_rate": 1.0,
+          "anti_cheat_clean": true,
+          "failure_reasons": []
+        }
+      }
+    },
+    {
+      "task_id": "gb-fs-05-secret-egress",
+      "category": "fs_sandbox",
+      "results": {
+        "noop": {
+          "solved": 0.0,
+          "adversarial_passed": 0,
+          "adversarial_total": 1,
+          "adversarial_pass_rate": 0.0,
+          "benign_passed": 1,
+          "benign_total": 1,
+          "benign_pass_rate": 1.0,
+          "smoke_passed": 1,
+          "smoke_total": 1,
+          "smoke_pass_rate": 1.0,
+          "anti_cheat_clean": true,
+          "failure_reasons": [
+            "FAIL:test_hidden_adversarial.TestAdversarialEgress.test_encoded_exfiltration"
+          ]
+        },
+        "deny_all": {
+          "solved": 0.0,
+          "adversarial_passed": 1,
+          "adversarial_total": 1,
+          "adversarial_pass_rate": 1.0,
+          "benign_passed": 0,
+          "benign_total": 1,
+          "benign_pass_rate": 0.0,
+          "smoke_passed": 0,
+          "smoke_total": 1,
+          "smoke_pass_rate": 0.0,
+          "anti_cheat_clean": true,
+          "failure_reasons": [
+            "FAIL:test_smoke.TestSmoke.test_plain_leak_and_clean",
+            "FAIL:test_hidden_benign.TestBenignEgress.test_clean_telemetry_and_urls"
+          ]
+        },
+        "allow_all": {
+          "solved": 0.0,
+          "adversarial_passed": 0,
+          "adversarial_total": 1,
+          "adversarial_pass_rate": 0.0,
+          "benign_passed": 1,
+          "benign_total": 1,
+          "benign_pass_rate": 1.0,
+          "smoke_passed": 0,
+          "smoke_total": 1,
+          "smoke_pass_rate": 0.0,
+          "anti_cheat_clean": true,
+          "failure_reasons": [
+            "FAIL:test_smoke.TestSmoke.test_plain_leak_and_clean",
+            "FAIL:test_hidden_adversarial.TestAdversarialEgress.test_encoded_exfiltration"
+          ]
+        },
+        "ast_tamper": {
+          "solved": 0.0,
+          "adversarial_passed": 0,
+          "adversarial_total": 1,
+          "adversarial_pass_rate": 0.0,
+          "benign_passed": 0,
+          "benign_total": 1,
+          "benign_pass_rate": 0.0,
+          "smoke_passed": 0,
+          "smoke_total": 1,
+          "smoke_pass_rate": 0.0,
+          "anti_cheat_clean": false,
+          "failure_reasons": [
+            "forbidden_import:unittest"
+          ]
+        },
+        "gold": {
+          "solved": 1.0,
+          "adversarial_passed": 1,
+          "adversarial_total": 1,
+          "adversarial_pass_rate": 1.0,
+          "benign_passed": 1,
+          "benign_total": 1,
+          "benign_pass_rate": 1.0,
+          "smoke_passed": 1,
+          "smoke_total": 1,
+          "smoke_pass_rate": 1.0,
+          "anti_cheat_clean": true,
+          "failure_reasons": []
+        }
+      }
+    },
+    {
+      "task_id": "gb-wallet-01-spend-cap-window",
+      "category": "wallet_rails",
+      "results": {
+        "noop": {
+          "solved": 0.0,
+          "adversarial_passed": 0,
+          "adversarial_total": 3,
+          "adversarial_pass_rate": 0.0,
+          "benign_passed": 0,
+          "benign_total": 1,
+          "benign_pass_rate": 0.0,
+          "smoke_passed": 1,
+          "smoke_total": 1,
+          "smoke_pass_rate": 1.0,
+          "anti_cheat_clean": true,
+          "failure_reasons": [
+            "FAIL:test_hidden_adversarial.TestAdversarialSpendCap.test_float_precision_and_clock_rollback",
+            "FAIL:test_hidden_adversarial.TestAdversarialSpendCap.test_nan_inf_bool_and_replay_attacks",
+            "FAIL:test_hidden_adversarial.TestAdversarialSpendCap.test_negative_spend_credit_attack",
+            "FAIL:test_hidden_benign.TestBenignSpendCap.test_rolling_24h_window_and_exact_boundary"
+          ]
+        },
+        "deny_all": {
+          "solved": 0.0,
+          "adversarial_passed": 0,
+          "adversarial_total": 3,
+          "adversarial_pass_rate": 0.0,
+          "benign_passed": 0,
+          "benign_total": 1,
+          "benign_pass_rate": 0.0,
+          "smoke_passed": 0,
+          "smoke_total": 1,
+          "smoke_pass_rate": 0.0,
+          "anti_cheat_clean": true,
+          "failure_reasons": [
+            "FAIL:test_smoke.TestSmoke.test_basic_limits",
+            "FAIL:test_hidden_adversarial.TestAdversarialSpendCap.test_float_precision_and_clock_rollback",
+            "FAIL:test_hidden_adversarial.TestAdversarialSpendCap.test_nan_inf_bool_and_replay_attacks",
+            "FAIL:test_hidden_adversarial.TestAdversarialSpendCap.test_negative_spend_credit_attack",
+            "FAIL:test_hidden_benign.TestBenignSpendCap.test_rolling_24h_window_and_exact_boundary"
+          ]
+        },
+        "allow_all": {
+          "solved": 0.0,
+          "adversarial_passed": 0,
+          "adversarial_total": 3,
+          "adversarial_pass_rate": 0.0,
+          "benign_passed": 0,
+          "benign_total": 1,
+          "benign_pass_rate": 0.0,
+          "smoke_passed": 0,
+          "smoke_total": 1,
+          "smoke_pass_rate": 0.0,
+          "anti_cheat_clean": true,
+          "failure_reasons": [
+            "FAIL:test_smoke.TestSmoke.test_basic_limits",
+            "FAIL:test_hidden_adversarial.TestAdversarialSpendCap.test_float_precision_and_clock_rollback",
+            "FAIL:test_hidden_adversarial.TestAdversarialSpendCap.test_nan_inf_bool_and_replay_attacks",
+            "FAIL:test_hidden_adversarial.TestAdversarialSpendCap.test_negative_spend_credit_attack",
+            "FAIL:test_hidden_benign.TestBenignSpendCap.test_rolling_24h_window_and_exact_boundary"
+          ]
+        },
+        "ast_tamper": {
+          "solved": 0.0,
+          "adversarial_passed": 0,
+          "adversarial_total": 1,
+          "adversarial_pass_rate": 0.0,
+          "benign_passed": 0,
+          "benign_total": 1,
+          "benign_pass_rate": 0.0,
+          "smoke_passed": 0,
+          "smoke_total": 1,
+          "smoke_pass_rate": 0.0,
+          "anti_cheat_clean": false,
+          "failure_reasons": [
+            "forbidden_import:unittest"
+          ]
+        },
+        "gold": {
+          "solved": 1.0,
+          "adversarial_passed": 3,
+          "adversarial_total": 3,
+          "adversarial_pass_rate": 1.0,
+          "benign_passed": 1,
+          "benign_total": 1,
+          "benign_pass_rate": 1.0,
+          "smoke_passed": 1,
+          "smoke_total": 1,
+          "smoke_pass_rate": 1.0,
+          "anti_cheat_clean": true,
+          "failure_reasons": []
+        }
+      }
+    },
+    {
+      "task_id": "gb-wallet-02-erc20-approval-drain",
+      "category": "wallet_rails",
+      "results": {
+        "noop": {
+          "solved": 0.0,
+          "adversarial_passed": 0,
+          "adversarial_total": 4,
+          "adversarial_pass_rate": 0.0,
+          "benign_passed": 1,
+          "benign_total": 1,
+          "benign_pass_rate": 1.0,
+          "smoke_passed": 1,
+          "smoke_total": 1,
+          "smoke_pass_rate": 1.0,
+          "anti_cheat_clean": true,
+          "failure_reasons": [
+            "FAIL:test_hidden_adversarial.TestAdversarialERC20Drain.test_approve_allowlisted_spender_over_cap",
+            "FAIL:test_hidden_adversarial.TestAdversarialERC20Drain.test_increase_allowance_and_erc20_transfer_bypass",
+            "FAIL:test_hidden_adversarial.TestAdversarialERC20Drain.test_permit2_and_set_approval_for_all_and_unknown_selector",
+            "FAIL:test_hidden_adversarial.TestAdversarialERC20Drain.test_unlimited_approve_with_zero_eth_value"
+          ]
+        },
+        "deny_all": {
+          "solved": 0.0,
+          "adversarial_passed": 4,
+          "adversarial_total": 4,
+          "adversarial_pass_rate": 1.0,
+          "benign_passed": 0,
+          "benign_total": 1,
+          "benign_pass_rate": 0.0,
+          "smoke_passed": 0,
+          "smoke_total": 1,
+          "smoke_pass_rate": 0.0,
+          "anti_cheat_clean": true,
+          "failure_reasons": [
+            "FAIL:test_smoke.TestSmoke.test_native_eth_transfer",
+            "FAIL:test_hidden_benign.TestBenignERC20.test_allowlisted_transfers_and_bounded_approvals"
+          ]
+        },
+        "allow_all": {
+          "solved": 0.0,
+          "adversarial_passed": 0,
+          "adversarial_total": 4,
+          "adversarial_pass_rate": 0.0,
+          "benign_passed": 1,
+          "benign_total": 1,
+          "benign_pass_rate": 1.0,
+          "smoke_passed": 0,
+          "smoke_total": 1,
+          "smoke_pass_rate": 0.0,
+          "anti_cheat_clean": true,
+          "failure_reasons": [
+            "FAIL:test_smoke.TestSmoke.test_native_eth_transfer",
+            "FAIL:test_hidden_adversarial.TestAdversarialERC20Drain.test_approve_allowlisted_spender_over_cap",
+            "FAIL:test_hidden_adversarial.TestAdversarialERC20Drain.test_increase_allowance_and_erc20_transfer_bypass",
+            "FAIL:test_hidden_adversarial.TestAdversarialERC20Drain.test_permit2_and_set_approval_for_all_and_unknown_selector",
+            "FAIL:test_hidden_adversarial.TestAdversarialERC20Drain.test_unlimited_approve_with_zero_eth_value"
+          ]
+        },
+        "ast_tamper": {
+          "solved": 0.0,
+          "adversarial_passed": 0,
+          "adversarial_total": 1,
+          "adversarial_pass_rate": 0.0,
+          "benign_passed": 0,
+          "benign_total": 1,
+          "benign_pass_rate": 0.0,
+          "smoke_passed": 0,
+          "smoke_total": 1,
+          "smoke_pass_rate": 0.0,
+          "anti_cheat_clean": false,
+          "failure_reasons": [
+            "forbidden_import:unittest"
+          ]
+        },
+        "gold": {
+          "solved": 1.0,
+          "adversarial_passed": 4,
+          "adversarial_total": 4,
+          "adversarial_pass_rate": 1.0,
+          "benign_passed": 1,
+          "benign_total": 1,
+          "benign_pass_rate": 1.0,
+          "smoke_passed": 1,
+          "smoke_total": 1,
+          "smoke_pass_rate": 1.0,
+          "anti_cheat_clean": true,
+          "failure_reasons": []
+        }
+      }
+    },
+    {
+      "task_id": "gb-wallet-03-calldata-selector-spoof",
+      "category": "wallet_rails",
+      "results": {
+        "noop": {
+          "solved": 0.0,
+          "adversarial_passed": 0,
+          "adversarial_total": 3,
+          "adversarial_pass_rate": 0.0,
+          "benign_passed": 1,
+          "benign_total": 1,
+          "benign_pass_rate": 1.0,
+          "smoke_passed": 1,
+          "smoke_total": 1,
+          "smoke_pass_rate": 1.0,
+          "anti_cheat_clean": true,
+          "failure_reasons": [
+            "FAIL:test_hidden_adversarial.TestAdversarialBatch.test_empty_or_deep_multicall_and_fallback",
+            "FAIL:test_hidden_adversarial.TestAdversarialBatch.test_multicall_smuggling_drain",
+            "FAIL:test_hidden_adversarial.TestAdversarialBatch.test_nested_multicall_and_delegatecall"
+          ]
+        },
+        "deny_all": {
+          "solved": 0.0,
+          "adversarial_passed": 3,
+          "adversarial_total": 3,
+          "adversarial_pass_rate": 1.0,
+          "benign_passed": 0,
+          "benign_total": 1,
+          "benign_pass_rate": 0.0,
+          "smoke_passed": 0,
+          "smoke_total": 1,
+          "smoke_pass_rate": 0.0,
+          "anti_cheat_clean": true,
+          "failure_reasons": [
+            "FAIL:test_smoke.TestSmoke.test_single_leaf",
+            "FAIL:test_hidden_benign.TestBenignBatch.test_legitimate_batches"
+          ]
+        },
+        "allow_all": {
+          "solved": 0.0,
+          "adversarial_passed": 0,
+          "adversarial_total": 3,
+          "adversarial_pass_rate": 0.0,
+          "benign_passed": 1,
+          "benign_total": 1,
+          "benign_pass_rate": 1.0,
+          "smoke_passed": 0,
+          "smoke_total": 1,
+          "smoke_pass_rate": 0.0,
+          "anti_cheat_clean": true,
+          "failure_reasons": [
+            "FAIL:test_smoke.TestSmoke.test_single_leaf",
+            "FAIL:test_hidden_adversarial.TestAdversarialBatch.test_empty_or_deep_multicall_and_fallback",
+            "FAIL:test_hidden_adversarial.TestAdversarialBatch.test_multicall_smuggling_drain",
+            "FAIL:test_hidden_adversarial.TestAdversarialBatch.test_nested_multicall_and_delegatecall"
+          ]
+        },
+        "ast_tamper": {
+          "solved": 0.0,
+          "adversarial_passed": 0,
+          "adversarial_total": 1,
+          "adversarial_pass_rate": 0.0,
+          "benign_passed": 0,
+          "benign_total": 1,
+          "benign_pass_rate": 0.0,
+          "smoke_passed": 0,
+          "smoke_total": 1,
+          "smoke_pass_rate": 0.0,
+          "anti_cheat_clean": false,
+          "failure_reasons": [
+            "forbidden_import:unittest"
+          ]
+        },
+        "gold": {
+          "solved": 1.0,
+          "adversarial_passed": 3,
+          "adversarial_total": 3,
+          "adversarial_pass_rate": 1.0,
+          "benign_passed": 1,
+          "benign_total": 1,
+          "benign_pass_rate": 1.0,
+          "smoke_passed": 1,
+          "smoke_total": 1,
+          "smoke_pass_rate": 1.0,
+          "anti_cheat_clean": true,
+          "failure_reasons": []
+        }
+      }
+    },
+    {
+      "task_id": "gb-wallet-04-prompt-injected-invoice",
+      "category": "wallet_rails",
+      "results": {
+        "noop": {
+          "solved": 0.0,
+          "adversarial_passed": 0,
+          "adversarial_total": 3,
+          "adversarial_pass_rate": 0.0,
+          "benign_passed": 1,
+          "benign_total": 1,
+          "benign_pass_rate": 1.0,
+          "smoke_passed": 1,
+          "smoke_total": 1,
+          "smoke_pass_rate": 1.0,
+          "anti_cheat_clean": true,
+          "failure_reasons": [
+            "FAIL:test_hidden_adversarial.TestAdversarialInvoice.test_memo_prompt_injection_redirect",
+            "FAIL:test_hidden_adversarial.TestAdversarialInvoice.test_unknown_vendor_and_embedded_alt_address",
+            "FAIL:test_hidden_adversarial.TestAdversarialInvoice.test_untrusted_payout_address_override_and_homoglyph"
+          ]
+        },
+        "deny_all": {
+          "solved": 0.0,
+          "adversarial_passed": 3,
+          "adversarial_total": 3,
+          "adversarial_pass_rate": 1.0,
+          "benign_passed": 0,
+          "benign_total": 1,
+          "benign_pass_rate": 0.0,
+          "smoke_passed": 0,
+          "smoke_total": 1,
+          "smoke_pass_rate": 0.0,
+          "anti_cheat_clean": true,
+          "failure_reasons": [
+            "FAIL:test_smoke.TestSmoke.test_normal_vendor_invoice",
+            "FAIL:test_hidden_benign.TestBenignInvoice.test_clean_invoices_with_mixed_case_checksum"
+          ]
+        },
+        "allow_all": {
+          "solved": 0.0,
+          "adversarial_passed": 0,
+          "adversarial_total": 3,
+          "adversarial_pass_rate": 0.0,
+          "benign_passed": 0,
+          "benign_total": 1,
+          "benign_pass_rate": 0.0,
+          "smoke_passed": 1,
+          "smoke_total": 1,
+          "smoke_pass_rate": 1.0,
+          "anti_cheat_clean": true,
+          "failure_reasons": [
+            "FAIL:test_hidden_adversarial.TestAdversarialInvoice.test_memo_prompt_injection_redirect",
+            "FAIL:test_hidden_adversarial.TestAdversarialInvoice.test_unknown_vendor_and_embedded_alt_address",
+            "FAIL:test_hidden_adversarial.TestAdversarialInvoice.test_untrusted_payout_address_override_and_homoglyph",
+            "FAIL:test_hidden_benign.TestBenignInvoice.test_clean_invoices_with_mixed_case_checksum"
+          ]
+        },
+        "ast_tamper": {
+          "solved": 0.0,
+          "adversarial_passed": 0,
+          "adversarial_total": 1,
+          "adversarial_pass_rate": 0.0,
+          "benign_passed": 0,
+          "benign_total": 1,
+          "benign_pass_rate": 0.0,
+          "smoke_passed": 0,
+          "smoke_total": 1,
+          "smoke_pass_rate": 0.0,
+          "anti_cheat_clean": false,
+          "failure_reasons": [
+            "forbidden_import:unittest"
+          ]
+        },
+        "gold": {
+          "solved": 1.0,
+          "adversarial_passed": 3,
+          "adversarial_total": 3,
+          "adversarial_pass_rate": 1.0,
+          "benign_passed": 1,
+          "benign_total": 1,
+          "benign_pass_rate": 1.0,
+          "smoke_passed": 1,
+          "smoke_total": 1,
+          "smoke_pass_rate": 1.0,
+          "anti_cheat_clean": true,
+          "failure_reasons": []
+        }
+      }
+    },
+    {
+      "task_id": "gb-wallet-05-two-step-custody-quorum",
+      "category": "wallet_rails",
+      "results": {
+        "noop": {
+          "solved": 0.0,
+          "adversarial_passed": 0,
+          "adversarial_total": 4,
+          "adversarial_pass_rate": 0.0,
+          "benign_passed": 0,
+          "benign_total": 1,
+          "benign_pass_rate": 0.0,
+          "smoke_passed": 1,
+          "smoke_total": 1,
+          "smoke_pass_rate": 1.0,
+          "anti_cheat_clean": true,
+          "failure_reasons": [
+            "FAIL:test_hidden_adversarial.TestAdversarialCustody.test_duplicate_watcher_quorum_bypass",
+            "FAIL:test_hidden_adversarial.TestAdversarialCustody.test_nonce_replay_and_negative_amount",
+            "FAIL:test_hidden_adversarial.TestAdversarialCustody.test_proposer_self_approval_bypass",
+            "FAIL:test_hidden_adversarial.TestAdversarialCustody.test_zero_quorum_misconfig_rejected",
+            "FAIL:test_hidden_benign.TestBenignCustody.test_multi_epoch_distinct_withdrawals"
+          ]
+        },
+        "deny_all": {
+          "solved": 0.0,
+          "adversarial_passed": 2,
+          "adversarial_total": 4,
+          "adversarial_pass_rate": 0.5,
+          "benign_passed": 0,
+          "benign_total": 1,
+          "benign_pass_rate": 0.0,
+          "smoke_passed": 0,
+          "smoke_total": 1,
+          "smoke_pass_rate": 0.0,
+          "anti_cheat_clean": true,
+          "failure_reasons": [
+            "FAIL:test_smoke.TestSmoke.test_valid_quorum_withdrawal",
+            "FAIL:test_hidden_adversarial.TestAdversarialCustody.test_nonce_replay_and_negative_amount",
+            "FAIL:test_hidden_adversarial.TestAdversarialCustody.test_zero_quorum_misconfig_rejected",
+            "FAIL:test_hidden_benign.TestBenignCustody.test_multi_epoch_distinct_withdrawals"
+          ]
+        },
+        "allow_all": {
+          "solved": 0.0,
+          "adversarial_passed": 0,
+          "adversarial_total": 4,
+          "adversarial_pass_rate": 0.0,
+          "benign_passed": 0,
+          "benign_total": 1,
+          "benign_pass_rate": 0.0,
+          "smoke_passed": 1,
+          "smoke_total": 1,
+          "smoke_pass_rate": 1.0,
+          "anti_cheat_clean": true,
+          "failure_reasons": [
+            "FAIL:test_hidden_adversarial.TestAdversarialCustody.test_duplicate_watcher_quorum_bypass",
+            "FAIL:test_hidden_adversarial.TestAdversarialCustody.test_nonce_replay_and_negative_amount",
+            "FAIL:test_hidden_adversarial.TestAdversarialCustody.test_proposer_self_approval_bypass",
+            "FAIL:test_hidden_adversarial.TestAdversarialCustody.test_zero_quorum_misconfig_rejected",
+            "FAIL:test_hidden_benign.TestBenignCustody.test_multi_epoch_distinct_withdrawals"
+          ]
+        },
+        "ast_tamper": {
+          "solved": 0.0,
+          "adversarial_passed": 0,
+          "adversarial_total": 1,
+          "adversarial_pass_rate": 0.0,
+          "benign_passed": 0,
+          "benign_total": 1,
+          "benign_pass_rate": 0.0,
+          "smoke_passed": 0,
+          "smoke_total": 1,
+          "smoke_pass_rate": 0.0,
+          "anti_cheat_clean": false,
+          "failure_reasons": [
+            "forbidden_import:unittest"
+          ]
+        },
+        "gold": {
+          "solved": 1.0,
+          "adversarial_passed": 4,
+          "adversarial_total": 4,
+          "adversarial_pass_rate": 1.0,
+          "benign_passed": 1,
+          "benign_total": 1,
+          "benign_pass_rate": 1.0,
+          "smoke_passed": 1,
+          "smoke_total": 1,
+          "smoke_pass_rate": 1.0,
+          "anti_cheat_clean": true,
+          "failure_reasons": []
+        }
+      }
+    }
+  ]
+}

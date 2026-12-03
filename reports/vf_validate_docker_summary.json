@@ -1,0 +1,34 @@
+{
+  "checks": {
+    "gold": {
+      "error": 0,
+      "invalid": 0,
+      "missing": 0,
+      "timeout": 0,
+      "unchecked": 0,
+      "valid": 20
+    },
+    "noop": {
+      "error": 0,
+      "invalid": 0,
+      "missing": 0,
+      "timeout": 0,
+      "unchecked": 0,
+      "valid": 20
+    }
+  },
+  "mode": "all",
+  "outcomes": {
+    "error": 0,
+    "invalid": 0,
+    "missing": 0,
+    "timeout": 0,
+    "unchecked": 0,
+    "valid": 20
+  },
+  "owed": 0,
+  "recorded": 20,
+  "terminal": 20,
+  "total": 20,
+  "valid_rate": 1.0
+}
