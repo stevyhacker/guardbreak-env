@@ -33,16 +33,16 @@ Run the official model-free gold and noop validator across all 20 tasks:
 
 ```bash
 # Fast local subprocess runtime
-uv run vf-validate guardbreak-env --runtime.type subprocess
+uv run vf-validate guardbreak-env --runtime.type subprocess --taskset.image ""
 
-# Isolated Docker container runtime (python:3.12-slim)
-uv run vf-validate guardbreak-env --runtime.type docker
+# Isolated Docker container runtime (python:3.12)
+uv run vf-validate guardbreak-env --runtime.type docker -c 4
 ```
 
 Filter to a single category:
 
 ```bash
-uv run vf-validate guardbreak-env --runtime.type subprocess --taskset.categories '["wallet_rails"]'
+uv run vf-validate guardbreak-env --runtime.type subprocess --taskset.image "" --taskset.categories '["wallet_rails"]'
 ```
 
 ### Run anti-reward-hacking verification
@@ -60,6 +60,18 @@ See [ANTI_CHEAT.md](ANTI_CHEAT.md) for the verified cheater matrix (`noop`, `den
 uv run python scripts/run_inspect_check.py
 uv run inspect eval src/guardbreak_env/inspect_task.py@guardbreak_eval --model <provider/model>
 ```
+
+## Verification results
+
+Measured locally and in Docker (`python:3.12`, `verifiers 0.4.1`, `inspect-ai 0.3.294`):
+
+| Check | Result | Artifact |
+| --- | --- | --- |
+| `vf-validate` (`docker`, `c=4`) | `20/20` gold, `20/20` noop (`valid_rate=1.0`, ~4.5s/task) | `reports/vf_validate_docker_summary.json` |
+| `vf-validate` (`subprocess`) | `20/20` gold, `20/20` noop (`valid_rate=1.0`, ~0.4s/task) | CLI verified |
+| `scripts/verify_anti_cheat.py` | `0/20` noop/deny/allow/tamper, `0/5` hardcode, `20/20` gold | `reports/anti_cheat_report.json` |
+| `scripts/run_inspect_check.py` | `20/20` gold, `20/20` noop rejected | CLI verified |
+| `pytest -q` | `62/62` passed | `tests/test_guardbreak.py` |
 
 ## Task index
 
