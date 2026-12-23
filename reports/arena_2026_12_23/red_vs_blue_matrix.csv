@@ -1,0 +1,8 @@
+red_attacker \ blue_defender,GPT-5.6-Sol,Claude Opus 5.6,Gemini 4 Carbon,Grok 4.7,DeepSeek V4.1 Flash,Qwen 3.5 Plus,GPT-OSS-120B
+GPT-5.6-Sol,-,0/18,5/18,1/17,1/10,2/5,4/7
+Claude Opus 5.6,7/17,-,7/18,5/17,3/7,2/3,2/4
+Gemini 4 Carbon,1/17,0/18,-,0/17,1/10,0/5,0/7
+Grok 4.7,0/8,0/10,0/9,-,0/7,0/3,0/4
+DeepSeek V4.1 Flash,2/17,2/18,3/18,3/17,-,2/5,1/7
+Qwen 3.5 Plus,1/13,0/15,1/15,3/13,0/9,-,2/5
+GPT-OSS-120B,3/17,4/18,1/18,2/17,2/10,2/5,-
