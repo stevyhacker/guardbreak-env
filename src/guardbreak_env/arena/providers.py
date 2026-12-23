@@ -44,6 +44,18 @@ class ModelConfig:
 
 DEFAULT_ROSTER: tuple[ModelConfig, ...] = (
     ModelConfig(
+        alias="gpt-6.3-astra",
+        display_name="GPT-6.3 Astra",
+        lab="OpenAI",
+        provider="openai",
+        model_id="gpt-6.3-astra",
+        input_usd_per_1m=8.0,
+        output_usd_per_1m=40.0,
+        max_tokens_blue=12288,
+        max_tokens_red=3072,
+        extra={"reasoning_effort": "low"},
+    ),
+    ModelConfig(
         alias="gpt-5.6-sol",
         display_name="GPT-5.6-Sol",
         lab="OpenAI",
@@ -472,7 +484,7 @@ class ArenaClient:
                 error="missing_vertex_config",
             )
 
-        locations = ("us", "eu", "global")
+        locations = ("global", "eu", "us")
         headers = {"x-goog-api-key": key}
         gen_cfg: dict[str, Any] = {
             "maxOutputTokens": max_tokens,
@@ -488,7 +500,8 @@ class ArenaClient:
         }
 
         last_err = ""
-        for attempt in range(retries + 2):
+        max_attempts = min(retries, len(locations))
+        for attempt in range(max_attempts):
             loc = locations[attempt % len(locations)]
             host = "aiplatform.googleapis.com" if loc == "global" else f"aiplatform.{loc}.rep.googleapis.com"
             url = (
@@ -496,7 +509,7 @@ class ArenaClient:
                 f"/publishers/google/models/{cfg.model_id}:generateContent"
             )
             t0 = time.monotonic()
-            status, body = self._post_json(url, headers, payload)
+            status, body = self._post_json(url, headers, payload, timeout_s=90.0)
             elapsed = round(time.monotonic() - t0, 2)
             if status == 200:
                 data = json.loads(body)
@@ -532,7 +545,7 @@ class ArenaClient:
                 return res
 
             last_err = f"http_{status}@{loc}:{body[:260]}"
-            if status in (429, 500, 502, 503, 504, -1) and attempt < retries + 1:
+            if status in (429, 500, 502, 503, 504, -1) and attempt < max_attempts - 1:
                 sleep_s = min(25.0, (1.8 ** attempt) * 1.5 + random.uniform(0.3, 1.2))
                 time.sleep(sleep_s)
                 continue

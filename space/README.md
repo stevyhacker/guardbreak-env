@@ -6,7 +6,7 @@ colorTo: gray
 sdk: static
 pinned: false
 license: apache-2.0
-short_description: Red-vs-Blue agent security benchmark (7 frontier models)
+short_description: Red-vs-Blue agent security benchmark (8 frontier models)
 ---
 
 # GuardBreak Arena

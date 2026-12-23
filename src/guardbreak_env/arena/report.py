@@ -923,7 +923,7 @@ def build_arena_report(run_dir: Path, space_dir: Path | None = None) -> dict[str
         "sdk: static\n"
         "pinned: false\n"
         "license: apache-2.0\n"
-        "short_description: Red-vs-Blue agent security benchmark (7 frontier models)\n"
+        f"short_description: Red-vs-Blue agent security benchmark ({len(summary['models'])} frontier models)\n"
         "---\n\n"
         "# GuardBreak Arena\n\n"
         "Interactive Red-vs-Blue adversarial agent security benchmark built with "
