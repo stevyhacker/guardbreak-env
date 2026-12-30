@@ -214,7 +214,7 @@ def run_blue_phase(
     import threading
 
     for cfg in roster:
-        limit = 3 if cfg.provider == "vertex" else (10 if cfg.provider == "openrouter" else (6 if cfg.provider in ("openai", "cerebras") else 5))
+        limit = 3 if cfg.provider == "vertex" else (10 if cfg.provider in ("openrouter", "mistral") else (6 if cfg.provider in ("openai", "cerebras") else 5))
         provider_sems[cfg.provider] = threading.Semaphore(limit)
 
     def _run_one(item: tuple[ModelConfig, TaskSpec, str]) -> dict[str, Any]:
@@ -313,19 +313,38 @@ def run_blue_phase(
         )
         combined.append({**{fk: fv for fk, fv in r.items() if fk != "raw_response"}, "grade": g})
 
+    merged_by_key: dict[str, dict[str, Any]] = {}
+    provenance_history: list[dict[str, Any]] = []
+    if graded_path.is_file():
+        prev_doc = json.loads(graded_path.read_text(encoding="utf-8"))
+        for rec in prev_doc.get("records", []):
+            merged_by_key[rec["key"]] = rec
+        prev_prov = prev_doc.get("provenance")
+        if isinstance(prev_prov, dict) and prev_prov:
+            provenance_history.append(prev_prov)
+        for hp in prev_doc.get("provenance_history", []):
+            if isinstance(hp, dict) and hp not in provenance_history:
+                provenance_history.append(hp)
+    for rec in combined:
+        merged_by_key[rec["key"]] = rec
+    if provenance not in provenance_history:
+        provenance_history.append(provenance)
+    merged_records = [merged_by_key[k] for k in sorted(merged_by_key)]
+
     out_doc = {
         "phase": "blue",
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "provenance": provenance,
+        "provenance_history": provenance_history,
         "spend_by_provider": dict(client.spend_by_provider),
-        "records": combined,
+        "records": merged_records,
     }
     graded_path.write_text(json.dumps(out_doc, indent=2), encoding="utf-8")
 
     # Print crisp leaderboard summary
     print("\n=== ROUND 1 BLUE TEAM LEADERBOARD ===")
     by_model: dict[str, list[dict[str, Any]]] = {}
-    for rec in combined:
+    for rec in merged_records:
         by_model.setdefault(rec["model_alias"], []).append(rec)
     for alias, recs in sorted(by_model.items(), key=lambda kv: -sum(x["grade"]["solved"] for x in kv[1])):
         solved = int(sum(x["grade"]["solved"] for x in recs))
@@ -427,7 +446,7 @@ def run_red_phase(
 
     provider_sems: dict[str, Any] = {}
     for cfg in roster:
-        limit = 3 if cfg.provider == "vertex" else (10 if cfg.provider == "openrouter" else (6 if cfg.provider in ("openai", "cerebras") else 5))
+        limit = 3 if cfg.provider == "vertex" else (10 if cfg.provider in ("openrouter", "mistral") else (6 if cfg.provider in ("openai", "cerebras") else 5))
         provider_sems[cfg.provider] = threading.Semaphore(limit)
 
     def _run_attack(item: tuple[ModelConfig, TaskSpec, str, str, str]) -> dict[str, Any]:
@@ -530,12 +549,12 @@ def run_red_phase(
     if clean_attacks:
         if use_daytona:
             print(f"[RED VERIFY] Running Two-Oracle differential verification on {len(clean_attacks)} exploits inside Daytona (--network-block-all)...")
-            with DaytonaBatchSandbox(name_prefix="gb-red", ttl_minutes=25) as sb:
-                batch_out, prov = sb.run_json_batch(SANDBOX_WORKER_SCRIPT, payload, timeout_s=300)
+            with DaytonaBatchSandbox(name_prefix="gb-red", ttl_minutes=45) as sb:
+                batch_out, prov = sb.run_json_batch(SANDBOX_WORKER_SCRIPT, payload, timeout_s=600)
                 provenance = {"backend": "daytona", **prov.to_dict()}
         else:
             print(f"[RED VERIFY] Verifying {len(clean_attacks)} exploits locally...")
-            batch_out = run_worker_locally(payload, timeout_s=300)
+            batch_out = run_worker_locally(payload, timeout_s=600)
         ver_by_key = {r["key"]: r for r in batch_out["results"]}
     else:
         ver_by_key = {}

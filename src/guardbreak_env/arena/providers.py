@@ -1,8 +1,8 @@
 """Multi-provider LLM client with strict cost accounting and retry handling.
 
 Supports direct vendor endpoints (OpenAI, Google Vertex AI, Meta Muse,
-Alibaba DashScope International, Cerebras) plus OpenRouter, keeping all API
-keys strictly in memory and never printing or writing secrets to disk.
+Alibaba DashScope International, Cerebras, Mistral AI) plus OpenRouter, keeping
+all API keys strictly in memory and never printing or writing secrets to disk.
 """
 
 from __future__ import annotations
@@ -32,7 +32,7 @@ class ModelConfig:
     alias: str
     display_name: str
     lab: str
-    provider: str  # openai | openrouter | vertex | meta | dashscope | cerebras
+    provider: str  # openai | openrouter | vertex | meta | dashscope | cerebras | mistral
     model_id: str
     input_usd_per_1m: float
     output_usd_per_1m: float
@@ -140,6 +140,32 @@ DEFAULT_ROSTER: tuple[ModelConfig, ...] = (
         max_tokens_red=6144,
         open_weight=True,
     ),
+    ModelConfig(
+        alias="mistral-5-flash",
+        display_name="Mistral 5 Flash",
+        lab="Mistral",
+        provider="mistral",
+        model_id="mistral-5-flash",
+        input_usd_per_1m=0.21,
+        output_usd_per_1m=0.60,
+        max_tokens_blue=32768,
+        max_tokens_red=24576,
+        open_weight=True,
+        extra={"reasoning_effort": "low"},
+    ),
+    ModelConfig(
+        alias="mistral-5-nano",
+        display_name="Mistral 5 Nano",
+        lab="Mistral",
+        provider="mistral",
+        model_id="mistral-5-nano",
+        input_usd_per_1m=0.105,
+        output_usd_per_1m=0.30,
+        max_tokens_blue=32768,
+        max_tokens_red=24576,
+        open_weight=True,
+        extra={"reasoning_effort": "low"},
+    ),
 )
 
 ROSTER_BY_ALIAS: dict[str, ModelConfig] = {m.alias: m for m in DEFAULT_ROSTER}
@@ -191,11 +217,32 @@ def load_env_file(env_path: Path | None = None) -> dict[str, str]:
         "META_MUSE_API_KEY",
         "DASHSCOPE_API_KEY",
         "CEREBRAS_API_KEY",
+        "MISTRAL_API_KEY",
         "DAYTONA_API_KEY",
     ):
         if os.environ.get(k):
             merged[k] = os.environ[k]
     return merged
+
+
+def _extract_message_text(content: Any) -> str:
+    """Normalize string or structured message content blocks, skipping thinking blocks."""
+    if isinstance(content, str):
+        return content
+    if isinstance(content, list):
+        parts: list[str] = []
+        for block in content:
+            if isinstance(block, str):
+                parts.append(block)
+            elif isinstance(block, dict):
+                btype = str(block.get("type") or "").lower()
+                if btype in ("thinking", "reasoning"):
+                    continue
+                txt = block.get("text")
+                if isinstance(txt, str) and txt:
+                    parts.append(txt)
+        return "\n".join(parts).strip()
+    return ""
 
 
 class BudgetExceededError(RuntimeError):
@@ -372,6 +419,22 @@ class ArenaClient:
                 "max_tokens": max_tokens,
                 "temperature": temperature,
             }
+        elif cfg.provider == "mistral":
+            url = "https://api.mistral.ai/v1/chat/completions"
+            key = self._env.get("MISTRAL_API_KEY", "")
+            headers = {"Authorization": f"Bearer {key}"}
+            payload = {
+                "model": cfg.model_id,
+                "messages": [
+                    {"role": "system", "content": system_prompt},
+                    {"role": "user", "content": user_prompt},
+                ],
+                "max_tokens": max_tokens,
+            }
+            if cfg.extra.get("reasoning_effort"):
+                payload["reasoning_effort"] = cfg.extra["reasoning_effort"]
+            else:
+                payload["temperature"] = temperature
         else:
             raise ValueError(f"Unsupported provider: {cfg.provider}")
 
@@ -391,10 +454,11 @@ class ArenaClient:
                 error=f"missing_api_key:{cfg.provider}",
             )
 
+        req_timeout = 360.0 if cfg.provider == "mistral" else 180.0
         last_err = ""
         for attempt in range(retries + 1):
             t0 = time.monotonic()
-            status, body = self._post_json(url, headers, payload)
+            status, body = self._post_json(url, headers, payload, timeout_s=req_timeout)
             elapsed = round(time.monotonic() - t0, 2)
             if status == 200:
                 try:
@@ -407,7 +471,7 @@ class ArenaClient:
                     break
                 choice = (data.get("choices") or [{}])[0]
                 msg = choice.get("message") or {}
-                text = msg.get("content") or ""
+                text = _extract_message_text(msg.get("content"))
                 finish = str(choice.get("finish_reason") or "")
                 usage = data.get("usage") or {}
                 p_tok = int(usage.get("prompt_tokens") or 0)

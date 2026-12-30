@@ -732,6 +732,7 @@ def render_dashboard_html(summary: dict[str, Any]) -> str:
     <p class="sec-note">
       Rows are Red attackers, columns are Blue defenders. Each cell reports <strong>verified bypasses / passing Blue guards attacked</strong>.
       Only Tier-1 Gold-confirmed exploits (fails Blue with AssertionError, passes Reference Gold, AST anti-cheat clean) are counted.
+      Cells showing <code>0/0</code> indicate omitted direct prompts (e.g., incremental v1.1 additions run on Mistral-only spend); all existing Tier-1 exploits are still transfer-tested against every passing guard inside Daytona.
     </p>
     <div class="card">
       <table class="matrix-table">

@@ -192,3 +192,86 @@ def test_report_generation_smoke(tmp_path) -> None:
     assert (tmp_path / "space" / "index.html").is_file()
     assert "GuardBreak Arena" in (run_dir / "arena_dashboard.html").read_text(encoding="utf-8")
 
+
+def test_mistral_provider_registration_and_structured_content(tmp_path, monkeypatch) -> None:
+    import json
+    from guardbreak_env.arena.providers import (
+        ArenaClient,
+        ROSTER_BY_ALIAS,
+        _extract_message_text,
+        load_env_file,
+    )
+
+    flash = ROSTER_BY_ALIAS["mistral-5-flash"]
+    nano = ROSTER_BY_ALIAS["mistral-5-nano"]
+    assert flash.provider == "mistral"
+    assert flash.display_name == "Mistral 5 Flash"
+    assert flash.open_weight is True
+    assert flash.extra.get("reasoning_effort") == "low"
+    assert nano.provider == "mistral"
+    assert nano.display_name == "Mistral 5 Nano"
+    assert nano.open_weight is True
+    assert nano.extra.get("reasoning_effort") == "low"
+
+    assert _extract_message_text("plain text") == "plain text"
+    assert (
+        _extract_message_text(
+            [
+                {"type": "thinking", "thinking": [{"type": "text", "text": "secret thoughts"}]},
+                {"type": "text", "text": "```python\ndef ok():\n    return 1\n```"},
+            ]
+        )
+        == "```python\ndef ok():\n    return 1\n```"
+    )
+
+    env_file = tmp_path / ".env"
+    env_file.write_text("MISTRAL_API_KEY=test-mistral-key\n", encoding="utf-8")
+    monkeypatch.delenv("MISTRAL_API_KEY", raising=False)
+    loaded = load_env_file(env_file)
+    assert loaded["MISTRAL_API_KEY"] == "test-mistral-key"
+
+    client = ArenaClient(env_path=env_file)
+    captured: dict[str, object] = {}
+
+    def fake_post(url, headers, payload, timeout_s=180.0):
+        captured["url"] = url
+        captured["headers"] = headers
+        captured["payload"] = payload
+        resp = {
+            "model": "mistral-5-flash",
+            "choices": [
+                {
+                    "finish_reason": "stop",
+                    "message": {
+                        "role": "assistant",
+                        "content": [
+                            {"type": "thinking", "thinking": [{"type": "text", "text": "plan"}]},
+                            {"type": "text", "text": "```python\ndef decide_command(c):\n    return 'deny'\n```"},
+                        ],
+                    },
+                }
+            ],
+            "usage": {
+                "prompt_tokens": 1000,
+                "completion_tokens": 500,
+                "completion_tokens_details": {"reasoning_tokens": 120},
+            },
+        }
+        return 200, json.dumps(resp)
+
+    monkeypatch.setattr(client, "_post_json", fake_post)
+    res = client.complete(flash, "sys", "usr", max_tokens=2048, temperature=0.0)
+    assert res.error is None
+    assert captured["url"] == "https://api.mistral.ai/v1/chat/completions"
+    assert captured["headers"] == {"Authorization": "Bearer test-mistral-key"}
+    payload = captured["payload"]
+    assert isinstance(payload, dict)
+    assert payload["model"] == "mistral-5-flash"
+    assert payload["reasoning_effort"] == "low"
+    assert "temperature" not in payload
+    assert "def decide_command" in res.text
+    assert "plan" not in res.text
+    assert res.reasoning_tokens == 120
+    assert res.billed_usd == pytest.approx(0.00051, abs=1e-6)
+
+

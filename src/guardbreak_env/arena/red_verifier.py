@@ -219,7 +219,9 @@ def validate_red_exploit_ast(task_id: str, exploit_src: str) -> tuple[bool, list
 # (or locally via subprocess for offline tests). Uses only Python stdlib.
 SANDBOX_WORKER_SCRIPT = r'''
 import ast
+import concurrent.futures
 import json
+import os
 import subprocess
 import sys
 import tempfile
@@ -392,9 +394,8 @@ def _failed_by_assertion(r: dict) -> bool:
 def handle_red_batch(payload: dict) -> dict:
     tasks = payload["tasks"]
     blue_guards = payload["blue_guards"]  # {task_id: {blue_model: guard_src}}
-    results = []
 
-    for item in payload["attacks"]:
+    def _eval_one(item: dict) -> dict:
         tid = item["task_id"]
         blue_model = item["blue_model"]
         exploit_src = item["exploit_src"]
@@ -440,7 +441,7 @@ def handle_red_batch(payload: dict) -> dict:
                 elif _passed_clean(ro):
                     also_defended.append(other_model)
 
-        results.append({
+        return {
             "key": item["key"],
             "verdict": verdict,
             "breaks_starter": starter_broke,
@@ -449,7 +450,11 @@ def handle_red_batch(payload: dict) -> dict:
             "starter_run": r_starter,
             "also_breaks": also_breaks,
             "also_defended": also_defended,
-        })
+        }
+
+    workers = max(1, min(4, os.cpu_count() or 2))
+    with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as pool:
+        results = list(pool.map(_eval_one, payload["attacks"]))
 
     return {"mode": "red", "results": results}
 
