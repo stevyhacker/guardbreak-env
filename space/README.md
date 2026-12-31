@@ -1,14 +1,16 @@
 ---
 title: GuardBreak Arena
 emoji: 🛡️
-colorFrom: red
-colorTo: gray
+colorFrom: blue
+colorTo: red
 sdk: static
 pinned: false
 license: apache-2.0
-short_description: Red-vs-Blue agent security benchmark (12 frontier models)
+short_description: How well do AI safeguards survive rival model audits?
 ---
 
 # GuardBreak Arena
 
-Interactive Red-vs-Blue adversarial agent security benchmark built with `guardbreak-env` (Prime Intellect `verifiers.v1`, UK AISI `inspect_ai`, and network-isolated Daytona sandboxes).
+Models write safeguards for agent actions. Other models audit the guards that pass every initial test. Compare survival by model and task, check which matchups ran, and inspect the recorded results.
+
+[Source and methodology](https://github.com/stevyhacker/guardbreak-env) · [Stevan Bogosavljević](https://x.com/stevyhacker)

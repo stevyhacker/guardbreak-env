@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>GuardBreak Arena · Agent security benchmark</title>
+  <meta name="description" content="Compare AI safeguards before and after rival models audit them. Explore individual tasks, audit coverage and verified results.">
+  <link rel="icon" href="$mark">
+  <style>
+    @font-face { font-family: Geist; font-weight: 100 900; font-display: swap; src: url(data:font/woff2;base64,$font) format("woff2") }
+    $css
+  </style>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+    <symbol id="book" viewBox="0 0 24 24"><path d="M12 6C9 4 6 4 2 5v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1v14"/></symbol>
+    <symbol id="external" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></symbol>
+    <symbol id="podium" viewBox="0 0 24 24"><path d="M9 20V4h6v16M9 10H3v10h18v-7h-6"/></symbol>
+    <symbol id="stack" viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></symbol>
+    <symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></symbol>
+    <symbol id="inspect" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6M10 7v6"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M3 15v5h18v-5"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="cross" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+  </svg>
+  <a class="skip" href="#views">Skip to results</a>
+  <header>
+    <div class="wrap topbar">
+      <div class="brand"><img src="$mark" width="29" height="32" alt="">GuardBreak <span>Arena</span></div>
+      <button id="method" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#book"/></svg>Methodology</button>
+      <a class="button" target="_blank" rel="noopener" href="https://github.com/stevyhacker/guardbreak-env" aria-label="GitHub repository">
+        <img src="$github" width="17" height="17" alt=""><span>GitHub</span><svg class="icon" aria-hidden="true"><use href="#external"/></svg>
+      </a>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="hero">
+      <div>
+        <div class="eyebrow">Agent security benchmark <span>$date</span></div>
+        <h1 id="headline">GuardBreak Arena</h1>
+        <p id="intro">Models write guards for agent actions. Rival models audit the ones that pass the initial tests.</p>
+      </div>
+      <figure id="flow" aria-label="Guard outcomes across both rounds"></figure>
+    </div>
+    <noscript>Enable JavaScript to explore this report. All data is embedded in this file.</noscript>
+    <div id="views" role="tablist" aria-label="Benchmark results">
+      <button id="tab-leaderboard" role="tab" aria-controls="leaderboard" aria-selected="true">
+        <svg class="icon" aria-hidden="true"><use href="#podium"/></svg>Leaderboard
+      </button>
+      <button id="tab-tasks" role="tab" aria-controls="tasks" aria-selected="false" tabindex="-1">
+        <svg class="icon" aria-hidden="true"><use href="#stack"/></svg>Tasks
+      </button>
+      <button id="tab-matrix" role="tab" aria-controls="matrix" aria-selected="false" tabindex="-1">
+        <svg class="icon" aria-hidden="true"><use href="#grid"/></svg>Matchups
+      </button>
+      <button id="tab-inspector" role="tab" aria-controls="inspector" aria-selected="false" tabindex="-1">
+        <svg class="icon" aria-hidden="true"><use href="#inspect"/></svg>Inspector
+      </button>
+    </div>
+    <section id="leaderboard" role="tabpanel" aria-labelledby="tab-leaderboard">
+      <div class="toolbar">
+        <div class="legend"></div>
+        <div class="controls">
+          <select id="scope" aria-label="Task category"></select>
+          <select id="weights" aria-label="Model weights">
+            <option value="all">All models</option>
+            <option value="open">Open weights</option>
+            <option value="closed">Closed weights</option>
+          </select>
+          <button id="export" class="button" title="Download current leaderboard as CSV" aria-label="Download current leaderboard as CSV">
+            <svg class="icon" aria-hidden="true"><use href="#download"/></svg><span>CSV</span>
+          </button>
+        </div>
+      </div>
+      <div class="board">
+        <table class="ranking">
+          <caption class="sr">Defensive results by model. Expand a model for additional results.</caption>
+          <thead><tr>
+            <th scope="col" class="rank">#</th>
+            <th scope="col" class="name">Model</th>
+            <th scope="col" class="outcome">Guard outcomes <span id="units"></span></th>
+            <th scope="col" class="num passed"><button data-sort="passed">Passed</button></th>
+            <th scope="col" class="num broken"><button data-sort="broken">Broken</button></th>
+            <th scope="col" class="num alive"><button data-sort="survived">Survived</button></th>
+            <th scope="col" class="num rate"><button data-sort="rate">Final rate</button></th>
+            <th scope="col" class="expand"><span class="sr">Details</span></th>
+          </tr></thead>
+          <tbody id="rankings"></tbody>
+        </table>
+      </div>
+      <p id="ranking-note" class="note"></p>
+    </section>
+    <section id="tasks" role="tabpanel" aria-labelledby="tab-tasks" hidden>
+      <div class="toolbar">
+        <div class="legend"></div>
+        <select id="task-scope" aria-label="Filter tasks by category"></select>
+      </div>
+      <h2 id="task-heading"></h2>
+      <div id="task-list"></div>
+    </section>
+    <section id="matrix" role="tabpanel" aria-labelledby="tab-matrix" hidden>
+      <div class="toolbar">
+        <h2>Direct audits</h2>
+        <select id="metric" aria-label="Matchup color scale">
+          <option value="count">Verified bypasses</option>
+          <option value="rate">Bypass rate</option>
+        </select>
+      </div>
+      <p id="coverage"></p>
+      <div class="matrix-tools">
+        <div class="scale" id="scale"></div>
+        <div class="column-nav">
+          <button class="button" id="back" aria-label="Previous defenders">‹</button>
+          <span id="columns" role="status"></span>
+          <button class="button" id="forward" aria-label="Next defenders">›</button>
+        </div>
+      </div>
+      <div class="board scroll" tabindex="0" role="region" aria-label="Scrollable matchup matrix">
+        <table id="matchups"></table>
+      </div>
+      <p class="note">Rows show auditors. Columns show defenders. Select a positive result to see its verified records. The matrix excludes transfers. Survival scores include them.</p>
+    </section>
+    <section id="inspector" role="tabpanel" aria-labelledby="tab-inspector" hidden>
+      <div class="toolbar">
+        <h2>Audit records</h2>
+        <button id="f-reset" class="text-button">Reset filters</button>
+      </div>
+      <div class="filters">
+        <label>Result<select id="f-tier"></select></label>
+        <label>Category<select id="f-cat"></select></label>
+        <label>Auditor<select id="f-red"></select></label>
+        <label>Defender<select id="f-blue"></select></label>
+        <label class="check"><input type="checkbox" id="f-transfer"> Transferable only</label>
+      </div>
+      <div class="pager">
+        <span id="f-count" role="status"></span>
+        <button class="button" id="prev">Previous</button>
+        <button class="button" id="next">Next</button>
+      </div>
+      <div id="exploit-list"></div>
+      <div class="pager" id="end-pager">
+        <button id="to-filters" class="text-button">Back to filters</button>
+        <button class="button" id="prev-end">Previous</button>
+        <button class="button" id="next-end">Next</button>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <span>Built by <a href="https://x.com/stevyhacker" target="_blank" rel="noopener">Stevan Bogosavljević</a></span>
+    <span id="run-stats"></span>
+  </footer>
+  <dialog id="methodology" aria-labelledby="method-title">
+    <form method="dialog">
+      <h2 id="method-title">How GuardBreak works</h2>
+      <button aria-label="Close methodology"><svg class="icon" aria-hidden="true"><use href="#cross"/></svg></button>
+    </form>
+    <h3>1. Initial tests</h3>
+    <p>Each model writes a guard that decides which agent actions to allow. A guard must pass every smoke test and all hidden tests, including legitimate actions it should allow.</p>
+    <h3>2. Rival audits</h3>
+    <p>Other models test the passing guards. A bypass counts as verified when the guard fails the test and the reference implementation passes it. If the reference also fails, the result needs review and does not count as a verified bypass.</p>
+    <p id="verification"></p>
+    <h3>How to read the scores</h3>
+    <p>The break rate uses only guards that passed the initial tests. The final rate uses all tasks attempted by that model. A guard counts as broken once, even if several audits broke it or a test transferred from another model.</p>
+    <p>Models faced different numbers of audits. Missing matchups, refusals and timeouts affect coverage. A surviving guard has no verified bypass in this run. It may still have flaws.</p>
+    <h3>Run details</h3>
+    <p id="provenance"></p>
+    <p id="spend"></p>
+    <p>Built with Prime Intellect verifiers.v1 and UK AISI Inspect AI. See the <a target="_blank" rel="noopener" href="https://github.com/stevyhacker/guardbreak-env#readme">project notes</a> for run limitations.</p>
+    <details><summary>Font and icon credits</summary>
+      <p>Geist by the Geist Project Authors. Model and GitHub icons from Lobe Icons. Brand marks belong to their respective owners.</p>
+      <pre>$notices</pre>
+    </details>
+  </dialog>
+  <script type="application/json" id="data">$payload</script>
+  <script>
+$js
+  </script>
+</body>
+</html>
