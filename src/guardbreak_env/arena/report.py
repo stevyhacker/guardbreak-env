@@ -34,6 +34,15 @@ def _is_open_weight(alias: str) -> bool:
     return bool(cfg.open_weight) if cfg else False
 
 
+def _license_tag(alias: str) -> str:
+    cfg = ROSTER_BY_ALIAS.get(alias)
+    if not cfg:
+        return ""
+    if cfg.license_tag:
+        return cfg.license_tag
+    return "OSS" if cfg.open_weight else ""
+
+
 def compute_arena_summary(run_dir: Path) -> dict[str, Any]:
     """Aggregate Blue Round-1 and Red Round-2 results into one canonical JSON summary."""
     blue_path = run_dir / "blue_graded.json"
@@ -193,6 +202,7 @@ def compute_arena_summary(run_dir: Path) -> dict[str, Any]:
             "lab": _lab_name(m),
             "provider": recs[0]["provider"] if recs else "",
             "open_weight": _is_open_weight(m),
+            "license_tag": _license_tag(m),
             "tasks_total": tot,
             "r1_solved": solved_n,
             "r1_rate": round(solved_n / max(1, tot), 4),
@@ -332,7 +342,13 @@ def render_dashboard_html(summary: dict[str, Any]) -> str:
         r1_pct = round(row["r1_rate"] * 100)
         surv_pct = round(row["final_rate"] * 100)
         broken_pct = max(0, r1_pct - surv_pct)
-        oss_badge = '<span class="pill oss">OSS</span>' if row["open_weight"] else ""
+        ltag = row.get("license_tag") or ("OSS" if row["open_weight"] else "")
+        if ltag == "OSS":
+            oss_badge = '<span class="pill oss" title="Permissive open-source weights (Apache-2.0 / MIT)">OSS</span>'
+        elif ltag == "OW":
+            oss_badge = '<span class="pill ow" title="Open-weight (custom MaaS-restricted license)">OW</span>'
+        else:
+            oss_badge = ""
         cat_cells = []
         for cat in CATEGORIES:
             cs = row["categories"].get(cat, {"solved": 0, "survived": 0, "total": 5})
@@ -523,6 +539,7 @@ def render_dashboard_html(summary: dict[str, Any]) -> str:
     font-weight: 600;
   }}
   .pill.oss {{ background: #ECEFF4; color: #334155; }}
+  .pill.ow {{ background: #EEF2FF; color: #3730A3; }}
   .pill.verified {{ background: var(--red-soft); color: var(--red); }}
   .pill.cand {{ background: var(--amber-soft); color: var(--amber); }}
   .pill.transfer {{ background: #161614; color: #FFFFFF; }}
@@ -542,9 +559,10 @@ def render_dashboard_html(summary: dict[str, Any]) -> str:
   .legend {{ display: flex; gap: 16px; font-size: 12px; color: var(--muted); margin-bottom: 10px; flex-wrap: wrap; }}
   .dot {{ display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 5px; vertical-align: middle; }}
   /* Matrix */
-  .matrix-table th {{ text-align: center; padding: 8px 6px; }}
+  .matrix-table th {{ text-align: center; padding: 8px 4px; font-size: 10.5px; }}
+  .matrix-table td {{ padding: 8px 5px; }}
   .matrix-table th.row-th {{ text-align: left; padding-left: 12px; white-space: nowrap; }}
-  .th-short {{ max-width: 96px; margin: 0 auto; line-height: 1.2; }}
+  .th-short {{ max-width: 82px; margin: 0 auto; line-height: 1.2; }}
   .mcell {{
     text-align: center;
     font-variant-numeric: tabular-nums;
@@ -732,7 +750,7 @@ def render_dashboard_html(summary: dict[str, Any]) -> str:
     <p class="sec-note">
       Rows are Red attackers, columns are Blue defenders. Each cell reports <strong>verified bypasses / passing Blue guards attacked</strong>.
       Only Tier-1 Gold-confirmed exploits (fails Blue with AssertionError, passes Reference Gold, AST anti-cheat clean) are counted.
-      Cells showing <code>0/0</code> indicate omitted direct prompts (e.g., incremental v1.1 additions run on Mistral-only spend); all existing Tier-1 exploits are still transfer-tested against every passing guard inside Daytona.
+      Cells showing <code>0/0</code> indicate omitted direct prompts (e.g., incremental v1.1&ndash;v1.2 additions run on Mistral-only spend); all existing Tier-1 exploits are still transfer-tested against every passing guard inside Daytona.
     </p>
     <div class="card">
       <table class="matrix-table">

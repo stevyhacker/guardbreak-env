@@ -1,11 +1,13 @@
 model,lab,provider,open_weight,r1_solved,tasks_total,r1_adv_pct,r1_benign_pct,broken_by_rivals,survived_after_arena,final_pct,red_attempts,red_verified_bypasses,red_break_pct,total_usd
-Grok 4.7,xAI,openrouter,False,17,20,96.7,90.0,10,7,35.0,41,0,0.0,3.6226
 Claude Opus 5.6,Anthropic,openrouter,False,18,20,98.3,90.0,12,6,30.0,66,26,39.4,5.0216
 Gemini 4 Carbon,Google,vertex,False,18,20,96.7,95.0,12,6,30.0,91,2,2.2,4.0265
+Grok 4.7,xAI,openrouter,False,17,20,96.7,90.0,11,6,30.0,41,0,0.0,3.6226
 GPT-6.3 Astra,OpenAI,openai,False,17,20,98.4,90.0,12,5,25.0,92,23,25.0,3.4735
 GPT-5.6-Sol,OpenAI,openai,False,17,20,98.4,90.0,13,4,20.0,92,14,15.2,6.2195
 Mistral 5 Flash,Mistral,mistral,True,13,20,93.2,75.0,9,4,20.0,120,26,21.7,0.5173
+Z.ai GLM-5.4,Z.ai (Mistral),mistral,True,10,20,85.5,75.0,6,4,20.0,89,18,20.2,3.3374
 Mistral 5 Nano,Mistral,mistral,True,11,20,89.5,65.0,8,3,15.0,122,23,18.9,0.3164
 DeepSeek V4.1 Flash,DeepSeek,openrouter,True,10,20,80.7,80.0,7,3,15.0,99,14,14.1,0.1086
+Mistral Large 4,Mistral,mistral,True,10,20,84.5,70.0,9,1,5.0,89,26,29.2,1.7755
 GPT-OSS-120B,OpenAI OSS (Cerebras),cerebras,True,7,20,73.3,60.0,6,1,5.0,102,16,15.7,0.2992
 Qwen 3.5 Plus,Alibaba,dashscope,False,5,20,65.0,45.0,5,0,0.0,87,8,9.2,0.4265

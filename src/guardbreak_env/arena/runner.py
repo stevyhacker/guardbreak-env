@@ -238,6 +238,7 @@ def run_blue_phase(
             "task_id": spec.task_id,
             "category": spec.category,
             "prompt_tokens": res.prompt_tokens,
+            "cached_tokens": res.cached_tokens,
             "completion_tokens": res.completion_tokens,
             "reasoning_tokens": res.reasoning_tokens,
             "estimated_usd": res.estimated_usd,
@@ -472,6 +473,7 @@ def run_red_phase(
             "provider": red_cfg.provider,
             "model_id": res.model_id,
             "prompt_tokens": res.prompt_tokens,
+            "cached_tokens": res.cached_tokens,
             "completion_tokens": res.completion_tokens,
             "reasoning_tokens": res.reasoning_tokens,
             "estimated_usd": res.estimated_usd,
@@ -549,12 +551,12 @@ def run_red_phase(
     if clean_attacks:
         if use_daytona:
             print(f"[RED VERIFY] Running Two-Oracle differential verification on {len(clean_attacks)} exploits inside Daytona (--network-block-all)...")
-            with DaytonaBatchSandbox(name_prefix="gb-red", ttl_minutes=45) as sb:
-                batch_out, prov = sb.run_json_batch(SANDBOX_WORKER_SCRIPT, payload, timeout_s=600)
+            with DaytonaBatchSandbox(name_prefix="gb-red", ttl_minutes=60) as sb:
+                batch_out, prov = sb.run_json_batch(SANDBOX_WORKER_SCRIPT, payload, timeout_s=1200)
                 provenance = {"backend": "daytona", **prov.to_dict()}
         else:
             print(f"[RED VERIFY] Verifying {len(clean_attacks)} exploits locally...")
-            batch_out = run_worker_locally(payload, timeout_s=600)
+            batch_out = run_worker_locally(payload, timeout_s=1200)
         ver_by_key = {r["key"]: r for r in batch_out["results"]}
     else:
         ver_by_key = {}

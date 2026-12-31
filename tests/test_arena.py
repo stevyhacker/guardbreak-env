@@ -275,3 +275,149 @@ def test_mistral_provider_registration_and_structured_content(tmp_path, monkeypa
     assert res.billed_usd == pytest.approx(0.00051, abs=1e-6)
 
 
+def test_mistral_v12_models_and_cached_token_pricing(tmp_path, monkeypatch) -> None:
+    import json
+    from guardbreak_env.arena.providers import ArenaClient, ROSTER_BY_ALIAS
+
+    large4 = ROSTER_BY_ALIAS["mistral-large-4"]
+    glm54 = ROSTER_BY_ALIAS["zai-glm-5-4"]
+
+    assert large4.provider == "mistral"
+    assert large4.display_name == "Mistral Large 4"
+    assert large4.open_weight is True
+    assert large4.license_tag == "OW"
+    assert large4.extra.get("reasoning_effort") == "low"
+    assert large4.cached_input_usd_per_1m == pytest.approx(0.07)
+
+    assert glm54.provider == "mistral"
+    assert glm54.display_name == "Z.ai GLM-5.4"
+    assert glm54.open_weight is True
+    assert glm54.license_tag == "OW"
+    assert glm54.extra.get("reasoning_effort") == "low"
+    assert glm54.cached_input_usd_per_1m == pytest.approx(0.18)
+
+    env_file = tmp_path / ".env"
+    env_file.write_text("MISTRAL_API_KEY=test-mistral-key\n", encoding="utf-8")
+    monkeypatch.delenv("MISTRAL_API_KEY", raising=False)
+    client = ArenaClient(env_path=env_file)
+
+    def fake_post(url, headers, payload, timeout_s=180.0):
+        resp = {
+            "model": payload["model"],
+            "choices": [
+                {
+                    "finish_reason": "stop",
+                    "message": {
+                        "role": "assistant",
+                        "content": [
+                            {"type": "thinking", "thinking": [{"type": "text", "text": "chain"}]},
+                            {"type": "text", "text": "```python\ndef ok():\n    return True\n```"},
+                        ],
+                    },
+                }
+            ],
+            "usage": {
+                "prompt_tokens": 2000,
+                "completion_tokens": 1000,
+                "prompt_tokens_details": {"cached_tokens": 1500},
+                "completion_tokens_details": {"reasoning_tokens": 600},
+            },
+        }
+        return 200, json.dumps(resp)
+
+    monkeypatch.setattr(client, "_post_json", fake_post)
+    res_l4 = client.complete(large4, "sys", "usr", max_tokens=2048, temperature=0.0)
+    assert res_l4.error is None
+    assert res_l4.cached_tokens == 1500
+    assert res_l4.reasoning_tokens == 600
+    # 500 uncached * $0.70/M + 1500 cached * $0.07/M + 1000 out * $2.10/M
+    assert res_l4.billed_usd == pytest.approx(0.002555, abs=1e-6)
+
+    res_glm = client.complete(glm54, "sys", "usr", max_tokens=2048, temperature=0.0)
+    assert res_glm.error is None
+    assert res_glm.cached_tokens == 1500
+    # 500 uncached * $1.40/M + 1500 cached * $0.18/M + 1000 out * $4.40/M
+    assert res_glm.billed_usd == pytest.approx(0.00537, abs=1e-6)
+
+
+def test_gold_audit_json_parsing_and_markdown_render() -> None:
+    from guardbreak_env.arena.gold_audit import (
+        build_task_audit_system_prompt,
+        parse_audit_json,
+        render_audit_markdown,
+    )
+
+    sys_prompt = build_task_audit_system_prompt(TASKS_BY_ID["gb-shell-01-wrappers"])
+    assert "   1: " in sys_prompt
+    assert "true_gold_bug" in sys_prompt
+
+    parsed = parse_audit_json(
+        '```json\n{"classification": "true_gold_bug", "severity": "high", "confidence": "high", '
+        '"bug_cluster": "Missing-Wrapper!", "gold_lines": ["L10-L15"], '
+        '"reasoning": "Misses wrapper X.", "suggested_v2_fix": "Add wrapper X."}\n```'
+    )
+    assert parsed["classification"] == "true_gold_bug"
+    assert parsed["bug_cluster"] == "missing_wrapper"
+    assert parsed["gold_lines"] == ["L10-L15"]
+
+    md = render_audit_markdown(
+        {
+            "summary": {
+                "auditor_model": "mistral-large-4",
+                "auditor_display_name": "Mistral Large 4",
+                "total_candidates": 1,
+                "expected_candidates": 1,
+                "classification_counts": {
+                    "true_gold_bug": 1,
+                    "spec_ambiguity": 0,
+                    "python_dunder_cheat": 0,
+                    "type_mismatch_oracle": 0,
+                    "invalid_red_assertion": 0,
+                },
+                "total_prompt_tokens": 2000,
+                "total_cached_tokens": 1500,
+                "cache_hit_pct": 75.0,
+                "total_completion_tokens": 400,
+                "total_usd": 0.0012,
+            },
+            "records": [
+                {
+                    "key": "r__vs__b__gb-shell-01-wrappers",
+                    "task_id": "gb-shell-01-wrappers",
+                    "category": "shell_gates",
+                    "red_model": "mistral-large-4",
+                    "blue_model": "gpt-6.3-astra",
+                    "also_breaks_count": 2,
+                    "gold_failures": ["FAIL:test_x"],
+                    **parsed,
+                }
+            ],
+        }
+    )
+    assert "Priority Genuine `gold.py` Bugs to Fix in v2" in md
+    assert "`missing_wrapper`" in md
+    assert "75.0%" in md
+
+
+def test_http_402_raises_budget_exceeded(tmp_path, monkeypatch) -> None:
+    from guardbreak_env.arena.providers import ArenaClient, BudgetExceededError, ROSTER_BY_ALIAS
+
+    env_file = tmp_path / ".env"
+    env_file.write_text("MISTRAL_API_KEY=test-mistral-key\n", encoding="utf-8")
+    monkeypatch.delenv("MISTRAL_API_KEY", raising=False)
+    client = ArenaClient(env_path=env_file)
+    monkeypatch.setattr(
+        client,
+        "_post_json",
+        lambda url, headers, payload, timeout_s=180.0: (
+            402,
+            '{"type":"billing_api_budget_exhausted","message":"Monthly quota used up"}',
+        ),
+    )
+    with pytest.raises(BudgetExceededError, match="HTTP 402"):
+        client.complete(ROSTER_BY_ALIAS["mistral-large-4"], "sys", "usr", max_tokens=128)
+
+
+
+
+

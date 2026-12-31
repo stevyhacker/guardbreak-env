@@ -39,6 +39,8 @@ class ModelConfig:
     max_tokens_blue: int = 6144
     max_tokens_red: int = 4096
     open_weight: bool = False
+    cached_input_usd_per_1m: float | None = None
+    license_tag: str = ""
     extra: dict[str, Any] = field(default_factory=dict)
 
 
@@ -166,6 +168,36 @@ DEFAULT_ROSTER: tuple[ModelConfig, ...] = (
         open_weight=True,
         extra={"reasoning_effort": "low"},
     ),
+    ModelConfig(
+        alias="mistral-large-4",
+        display_name="Mistral Large 4",
+        lab="Mistral",
+        provider="mistral",
+        model_id="mistral-large-4",
+        input_usd_per_1m=0.70,
+        cached_input_usd_per_1m=0.07,
+        output_usd_per_1m=2.10,
+        max_tokens_blue=32768,
+        max_tokens_red=24576,
+        open_weight=True,
+        license_tag="OW",
+        extra={"reasoning_effort": "low"},
+    ),
+    ModelConfig(
+        alias="zai-glm-5-4",
+        display_name="Z.ai GLM-5.4",
+        lab="Z.ai (Mistral)",
+        provider="mistral",
+        model_id="zai-glm-5-4",
+        input_usd_per_1m=1.40,
+        cached_input_usd_per_1m=0.18,
+        output_usd_per_1m=4.40,
+        max_tokens_blue=32768,
+        max_tokens_red=24576,
+        open_weight=True,
+        license_tag="OW",
+        extra={"reasoning_effort": "low"},
+    ),
 )
 
 ROSTER_BY_ALIAS: dict[str, ModelConfig] = {m.alias: m for m in DEFAULT_ROSTER}
@@ -187,6 +219,7 @@ class CompletionResult:
     latency_s: float
     finish_reason: str
     error: str | None = None
+    cached_tokens: int = 0
 
     @property
     def billed_usd(self) -> float:
@@ -480,9 +513,22 @@ class ArenaClient:
                 comp_details = usage.get("completion_tokens_details") or {}
                 if isinstance(comp_details, dict):
                     r_tok = int(comp_details.get("reasoning_tokens") or 0)
+                prompt_details = usage.get("prompt_tokens_details") or {}
+                cached_tok = int(prompt_details.get("cached_tokens") or 0) if isinstance(prompt_details, dict) else 0
+                cached_tok = max(0, min(cached_tok, p_tok))
+                uncached_p_tok = p_tok - cached_tok
+                cached_rate = (
+                    cfg.cached_input_usd_per_1m
+                    if cfg.cached_input_usd_per_1m is not None
+                    else cfg.input_usd_per_1m
+                )
                 reported = usage.get("cost")
                 reported_usd = float(reported) if isinstance(reported, (int, float)) else None
-                est_usd = (p_tok * cfg.input_usd_per_1m + c_tok * cfg.output_usd_per_1m) / 1_000_000.0
+                est_usd = (
+                    uncached_p_tok * cfg.input_usd_per_1m
+                    + cached_tok * cached_rate
+                    + c_tok * cfg.output_usd_per_1m
+                ) / 1_000_000.0
                 res = CompletionResult(
                     text=text,
                     model_alias=cfg.alias,
@@ -491,6 +537,7 @@ class ArenaClient:
                     prompt_tokens=p_tok,
                     completion_tokens=c_tok,
                     reasoning_tokens=r_tok,
+                    cached_tokens=cached_tok,
                     estimated_usd=round(est_usd, 6),
                     reported_usd=round(reported_usd, 6) if reported_usd is not None else None,
                     latency_s=elapsed,
@@ -500,6 +547,8 @@ class ArenaClient:
                 return res
 
             last_err = f"http_{status}:{body[:260]}"
+            if status == 402:
+                raise BudgetExceededError(f"Provider {cfg.provider} returned HTTP 402: {body[:220]}")
             if status in (429, 500, 502, 503, 504, -1) and attempt < retries:
                 sleep_s = min(30.0, (2.0 ** attempt) * 2.0 + random.uniform(0.3, 1.5))
                 time.sleep(sleep_s)
